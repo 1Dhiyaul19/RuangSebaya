@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ruang Sebaya (BantuSebaya) — Kampus Virtual Interaktif</title>
+  <meta name="description" content="Kampus virtual interaktif untuk academic help-seeking mahasiswa: merumuskan pertanyaan kuliah, pencocokan teman sebaya, dan forum diskusi lanjutan." />
+  <meta property="og:title" content="Ruang Sebaya (BantuSebaya) — Kampus Virtual Interaktif" />
+  <meta property="og:description" content="Jelajahi 4 ruang belajar kampus, berdiskusi dengan teman sebaya, dan tuntaskan kesulitan kuliah bersama." />
+  <meta property="og:type" content="website" />
+  <!-- Favicon SVG Inline (agar tampil rapi di tab browser saat online) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M16 22c6-3 12-3 16 0 4-3 10-3 16 0v22c-6-3-12-3-16 0-4-3-10-3-16 0V22z' fill='none' stroke='%23FFFDF9' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M32 22v22' stroke='%23FFFDF9' stroke-width='4'/%3E%3C/svg%3E" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            warm: '#F3ECE1',
+            espresso: '#2B211B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #F5EFE6;
+      color: #2B211B;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .soft-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .soft-scroll::-webkit-scrollbar-track { background: transparent; }
+    .soft-scroll::-webkit-scrollbar-thumb { background: rgba(43, 33, 27, 0.18); border-radius: 999px; }
+    .soft-scroll::-webkit-scrollbar-thumb:hover { background: rgba(43, 33, 27, 0.32); }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .mic-pulse { animation: pulseRing 1.4s infinite; }
+
+    .icon-card { position: relative; }
+    .icon-card .icon-tooltip {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: #2B211B;
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 40;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .icon-card:hover .icon-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- =========================================================================
+       1. LAYAR LOGIN & PENDAFTARAN AKUN MAHASISWA (TANPA MODE DEMO CEPAT)
+       ========================================================================= -->
+  <div id="login-screen" class="fixed inset-0 z-40 flex items-center justify-center bg-gradient-to-br from-[#FBF8F3] via-[#F4ECE0] to-[#EAE0D0] overflow-y-auto p-3 sm:p-5">
+    <div class="w-full max-w-6xl bg-white/95 backdrop-blur rounded-3xl shadow-2xl border border-[#E5DAC8] overflow-hidden grid grid-cols-1 lg:grid-cols-12 my-auto">
+
+      <!-- Sisi Kiri: Panggung Studio Avatar -->
+      <div class="lg:col-span-5 bg-gradient-to-b from-[#FFFDF9] to-[#F3E9D9] p-5 sm:p-7 flex flex-col items-center justify-between border-b lg:border-b-0 lg:border-r border-[#E8DEC9]">
+        <div class="w-full flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-display font-extrabold text-base sm:text-lg text-[#2B211B] leading-tight">Ruang Sebaya</h1>
+              <p class="text-[11px] font-medium text-[#7A6855]">Kampus Virtual · Academic Help-Seeking</p>
+            </div>
+          </div>
+          <button id="btn-login-randomize" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-[#DFD2BE] text-xs font-semibold text-[#5C4B3B] transition cursor-pointer">
+            <span>🎲</span><span>Acak Gaya</span>
+          </button>
+        </div>
+
+        <!-- Canvas Pratinjau Avatar di Panggung Kayu -->
+        <div class="relative w-full flex flex-col items-center justify-center my-2 sm:my-3">
+          <canvas id="login-avatar-canvas" class="w-64 h-72 sm:w-72 sm:h-80"></canvas>
+          <div id="login-sync-badge" class="hidden mt-1 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[11px] font-semibold text-indigo-700 text-center">
+            ✨ Layer tersinkronisasi otomatis dengan Hijab
+          </div>
+        </div>
+
+        <!-- Status Sinkronisasi Akun -->
+        <div class="w-full space-y-2">
+          <div class="bg-white/85 rounded-2xl border border-[#E6DAC7] px-4 py-3 text-center">
+            <div id="login-preview-name" class="font-display font-bold text-sm text-[#2B211B] truncate">Nama Mahasiswa</div>
+            <div id="login-preview-meta" class="text-xs text-[#7A6855] truncate mt-0.5">Jurusan &amp; Semester · Status Belajar</div>
+          </div>
+          <div id="cloud-status-pill" class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-600 flex items-center justify-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>Menghubungkan ke akun &amp; ruang kampus...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sisi Kanan: Form Akun Perkuliahan & Kustomisasi Avatar -->
+      <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between max-h-[88vh] overflow-y-auto soft-scroll">
+        <div>
+          <div class="mb-3.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold border border-indigo-100">
+              Akun Mahasiswa &amp; Penyimpanan Progres Otomatis
+            </span>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#2B211B] mt-1">Masuk ke Kampus Ruang Sebaya</h2>
+            <p class="text-xs text-[#6E5D4D] mt-0.5">Progres pertanyaan, riwayat diskusi, dan avatarmu otomatis tertaut ke akun ini. Tanpa bot — seluruh penghuni ruang adalah mahasiswa aktif.</p>
+          </div>
+
+          <!-- Form Identitas Perkuliahan -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+            <div>
+              <label for="login-name" class="block text-[11px] font-bold uppercase tracking-wider text-[#7A6855] mb-1">Nama Mahasiswa *</label>
+              <input id="login-name" type="text" maxlength="28" placeholder="cth. Rara Putri" class="w-full px-3 py-2 rounded-xl border border-[#DCD0BD] bg-[#FFFDF9] text-sm font-medium text-[#2B211B] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="login-nim" class="block text-[11px] font-bold uppercase tracking-wider text-[#7A6855] mb-1">NIM / Username Kampus *</label>
+              <input id="login-nim" type="text" maxlength="24" placeholder="cth. 2304109 atau @raraputri" class="w-full px-3 py-2 rounded-xl border border-[#DCD0BD] bg-[#FFFDF9] text-sm font-medium text-[#2B211B] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="login-major" class="block text-[11px] font-bold uppercase tracking-wider text-[#7A6855] mb-1">Program Studi &amp; Semester *</label>
+              <input id="login-major" type="text" maxlength="38" placeholder="cth. Teknologi Pendidikan · Smt 5" class="w-full px-3 py-2 rounded-xl border border-[#DCD0BD] bg-[#FFFDF9] text-sm font-medium text-[#2B211B] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="login-mood" class="block text-[11px] font-bold uppercase tracking-wider text-[#7A6855] mb-1">Fokus Kuliah Saat Ini</label>
+              <select id="login-mood" class="w-full px-3 py-2 rounded-xl border border-[#DCD0BD] bg-[#FFFDF9] text-sm font-medium text-[#2B211B] focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Lagi nyusun tugas kuliah">Lagi nyusun tugas kuliah</option>
+                <option value="Butuh teman diskusi materi">Butuh teman diskusi materi</option>
+                <option value="Pejuang skripsi / TA">Pejuang skripsi / TA</option>
+                <option value="Siap bantu teman sebaya">Siap bantu teman sebaya</option>
+                <option value="Persiapan UTS / UAS">Persiapan UTS / UAS</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Pilihan Bidang Keahlian (Untuk Pencocokan Peer Help-Matching Nyata) -->
+          <div class="mb-3">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#7A6855] mb-1.5">Bidang Kuliah yang Bisa Kamu Bantu (Pilih 1–3 untuk Pencocokan Sebaya)</label>
+            <div id="login-skills-wrap" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Panel Kustomisasi Avatar Berbasis Ikon Visual -->
+          <div id="login-customizer-mount" class="bg-[#FAF7F2] rounded-2xl border border-[#E6DAC7] p-3"></div>
+        </div>
+
+        <!-- Tombol Masuk (Tanpa Mode Demo Cepat) -->
+        <div class="mt-4 pt-3.5 border-t border-[#ECE2D2] flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <div class="text-[11px] text-[#7A6855]">
+            Pilih ruang awal:
+            <select id="login-start-room" class="ml-1 px-2 py-1 rounded-lg border border-[#DCD0BD] bg-white font-semibold text-[#2B211B]">
+              <option value="perpustakaan">📚 Perpustakaan Utama</option>
+              <option value="kafe">☕ Co-Working &amp; Kafe Kampus</option>
+              <option value="lab">💻 Lab Komputer &amp; Riset</option>
+              <option value="taman">🌿 Taman &amp; Gazebo Kampus</option>
+            </select>
+          </div>
+          <button id="btn-enter-lounge" type="button" class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm shadow-md shadow-indigo-600/20 transition cursor-pointer flex items-center justify-center gap-2">
+            <span>Simpan Akun &amp; Masuk Kampus</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. KAMPUS VIRTUAL MULTI-RUANG 2.5D + HUD + VOICE MIC
+       ========================================================================= -->
+  <div id="lounge-app" class="hidden fixed inset-0 flex flex-col bg-[#241C16]">
+
+    <!-- TOP HUD BAR -->
+    <header class="z-20 bg-white/95 backdrop-blur-md border-b border-[#E5DAC8] px-2.5 sm:px-4 py-2 flex items-center justify-between gap-2 shadow-sm shrink-0">
+      <!-- Kiri: Profil Akun + Ruangan Aktif -->
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="btn-open-wardrobe-top" type="button" title="Profil & Lemari Avatar" class="flex items-center gap-2 pr-2.5 pl-1.5 py-1 rounded-2xl bg-[#FAF7F2] hover:bg-indigo-50 border border-[#E5DAC8] transition cursor-pointer min-w-0">
+          <canvas id="hud-avatar-thumb" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white border border-[#E5DAC8] shrink-0"></canvas>
+          <div class="text-left min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="hud-player-name" class="font-display font-bold text-xs sm:text-sm text-[#2B211B] truncate max-w-[95px] sm:max-w-[140px]">Mahasiswa</span>
+              <span id="hud-level-badge" class="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-[10px] font-extrabold shrink-0">Lv.1</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-[#7A6855]">
+              <span>⭐ <strong id="hud-stars" class="text-amber-600">0</strong></span>
+              <span>·</span>
+              <span id="hud-online-count" class="text-emerald-700 font-semibold">1 online</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Pemilih Ruangan Kampus (Eksplorasi 4 Ruang) -->
+        <button id="btn-open-map" type="button" title="Peta Kampus & Pindah Ruangan" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 text-xs font-bold transition cursor-pointer shrink-0">
+          <span id="hud-room-icon">📚</span>
+          <span id="hud-room-name" class="hidden sm:inline max-w-[140px] truncate">Perpustakaan Utama</span>
+          <span class="text-[10px] text-indigo-500">▾</span>
+        </button>
+      </div>
+
+      <!-- Tengah: Mic Interaktif, Waktu & Audio Belajar -->
+      <div class="flex items-center gap-1.5">
+        <!-- TOMBOL ON MIC INTERAKTIF -->
+        <button id="btn-toggle-mic" type="button" title="Nyalakan / Matikan Mikrofon (Voice Interaktif)" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-50 border border-slate-300 text-slate-700 text-xs font-bold transition cursor-pointer">
+          <span id="hud-mic-icon">🎙️</span>
+          <span id="hud-mic-label" class="hidden sm:inline">Mic Mati</span>
+          <span id="hud-mic-meter" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
+
+        <!-- Waktu Dinamis -->
+        <button id="btn-cycle-time" type="button" title="Ubah Suasana Waktu (Pagi / Senja / Malam)" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-amber-50 border border-[#E5DAC8] text-xs font-semibold text-[#5C4B3B] transition cursor-pointer">
+          <span id="hud-time-icon">☀️</span>
+          <span id="hud-time-label" class="hidden lg:inline">Pagi</span>
+        </button>
+
+        <!-- Lo-Fi & Hujan -->
+        <button id="btn-toggle-lofi" type="button" title="Musik Belajar Lo-Fi" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-indigo-50 border border-[#E5DAC8] text-xs font-semibold text-[#5C4B3B] transition cursor-pointer">
+          <span>🎵</span>
+          <span class="hidden lg:inline">Lo-Fi</span>
+        </button>
+        <button id="btn-toggle-rain" type="button" title="Suara Hujan Halus" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl bg-[#FAF7F2] hover:bg-sky-50 border border-[#E5DAC8] text-xs font-semibold text-[#5C4B3B] transition cursor-pointer">
+          <span>🌧️</span>
+        </button>
+        <div class="hidden xl:flex items-center gap-1.5 px-2 py-1 rounded-xl bg-[#FAF7F2] border border-[#E5DAC8]">
+          <button id="btn-toggle-mute" type="button" class="text-xs cursor-pointer">🔊</button>
+          <input id="audio-volume" type="range" min="0" max="100" value="40" class="w-16 accent-indigo-600 cursor-pointer" />
+        </div>
+      </div>
+
+      <!-- Kanan: Bagikan, Simpan, Info Konsep & Keluar -->
+      <div class="flex items-center gap-1.5">
+        <button id="btn-share-top" type="button" title="Salin Tautan Kampus untuk Mengajak Teman" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-semibold transition cursor-pointer">
+          <span>🔗</span>
+          <span class="hidden md:inline">Bagikan</span>
+        </button>
+        <button id="btn-save-top" type="button" title="Simpan Akun & Progres ke Cloud" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition cursor-pointer">
+          <span>💾</span>
+          <span class="hidden md:inline">Simpan</span>
+        </button>
+        <button id="btn-open-concept" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
+          <span>📘</span>
+          <span class="hidden md:inline">Info Konsep</span>
+        </button>
+        <button id="btn-logout-top" type="button" title="Keluar Ruang & Ganti Akun" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition cursor-pointer">
+          <span>🚪</span>
+          <span class="hidden sm:inline">Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEWPORT CANVAS -->
+    <div id="canvas-stage" class="relative flex-1 w-full overflow-hidden flex items-center justify-center bg-[#231C17]">
+      <canvas id="lounge-canvas" class="block cursor-pointer touch-none"></canvas>
+
+      <!-- WIDGET MAHASISWA ONLINE & VOICE DI RUANG INI (POJOK KANAN ATAS) -->
+      <aside id="room-roster-widget" class="absolute top-3 right-3 z-10 w-60 sm:w-68 bg-white/95 backdrop-blur-md rounded-2xl shadow-lg border border-[#E5DAC8] overflow-hidden">
+        <button id="btn-toggle-roster" type="button" class="w-full px-3.5 py-2 flex items-center justify-between bg-[#FAF7F2] border-b border-[#ECE2D2] text-left cursor-pointer">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="font-display font-bold text-xs text-[#2B211B]">Mahasiswa di Kampus</span>
+          </div>
+          <span id="roster-count-pill" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">1 aktif · Tanpa Limit</span>
+        </button>
+        <div id="roster-body" class="p-2.5 max-h-48 overflow-y-auto soft-scroll space-y-1.5 text-xs">
+          <!-- Diisi real-time dari Firestore -->
+        </div>
+      </aside>
+
+      <!-- PETUNJUK KONTROL MINI (POJOK KIRI ATAS) -->
+      <div class="hidden sm:flex absolute top-3 left-3 z-10 items-center gap-2 px-3 py-1.5 rounded-xl bg-black/50 backdrop-blur-sm text-white/95 text-[11px] font-medium pointer-events-none">
+        <span>🚶 Klik lantai/kursi atau <strong>WASD</strong> · Klik <strong>Portal Ruang</strong> untuk eksplor 4 ruang kampus · Klik <strong>🎙️ Mic</strong> untuk suara</span>
+      </div>
+    </div>
+
+    <!-- BOTTOM DOCK: 3 MODUL HELP-SEEKING + PETA RUANG + CHAT + EMOTE -->
+    <footer class="z-20 bg-white/95 backdrop-blur-md border-t border-[#E5DAC8] px-2.5 sm:px-4 py-2 shrink-0">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <!-- Pintasan Modul Perkuliahan -->
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          <button id="dock-meja-rumus" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition cursor-pointer shrink-0">
+            <span>📝</span><span>Rumuskan Tanya</span>
+          </button>
+          <button id="dock-area-rekan" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition cursor-pointer shrink-0">
+            <span>🤝</span><span>Cari Rekan</span>
+          </button>
+          <button id="dock-papan-tuntas" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition cursor-pointer shrink-0">
+            <span>💬</span><span>Forum &amp; Tuntas</span>
+            <span id="dock-tracker-badge" class="px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[10px]">0</span>
+          </button>
+          <button id="dock-map" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold transition cursor-pointer shrink-0">
+            <span>🗺️</span><span class="hidden md:inline">Peta Ruang</span>
+          </button>
+        </div>
+
+        <!-- Chat Balon Langsung + Emote -->
+        <div class="flex items-center gap-1.5 flex-1 sm:flex-initial justify-end">
+          <form id="bubble-chat-form" class="flex items-center gap-1.5 flex-1 sm:w-56">
+            <input id="bubble-chat-input" type="text" maxlength="80" placeholder="Tanya atau sapa di ruangan..." class="w-full px-3 py-1.5 rounded-xl border border-[#DCD0BD] bg-[#FAF7F2] text-xs text-[#2B211B] focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="submit" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer shrink-0">Kirim</button>
+          </form>
+          <div class="flex items-center gap-1">
+            <button type="button" data-emote="👋 Halo teman-teman!" title="Sapa" class="emote-btn w-8 h-8 rounded-xl bg-[#FAF7F2] hover:bg-amber-100 border border-[#E5DAC8] flex items-center justify-center text-sm transition cursor-pointer">👋</button>
+            <button type="button" data-emote="🤔 Ada yang paham materi ini?" title="Bingung" class="emote-btn w-8 h-8 rounded-xl bg-[#FAF7F2] hover:bg-amber-100 border border-[#E5DAC8] flex items-center justify-center text-sm transition cursor-pointer">🤔</button>
+            <button type="button" data-emote="💡 Paham! Makasih banyak!" title="Paham" class="emote-btn w-8 h-8 rounded-xl bg-[#FAF7F2] hover:bg-amber-100 border border-[#E5DAC8] flex items-center justify-center text-sm transition cursor-pointer">💡</button>
+            <button type="button" data-emote="🔥 Semangat kuliahnya!" title="Semangat" class="emote-btn w-8 h-8 rounded-xl bg-[#FAF7F2] hover:bg-amber-100 border border-[#E5DAC8] flex items-center justify-center text-sm transition cursor-pointer">🔥</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================================
+       3. MODALS (PETA KAMPUS, LEMARI, MEJA RUMUS, CARI REKAN, FORUM & TUNTAS, KONSEP)
+       ========================================================================= -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+
+    <!-- MODAL 0: PETA EKSPLORASI 4 RUANG KAMPUS -->
+    <div id="modal-campus-map" class="modal-box hidden bg-white rounded-3xl shadow-2xl border border-[#E5DAC8] w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-pop">
+      <div class="px-5 py-3.5 bg-sky-50/80 border-b border-sky-100 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Eksplorasi Kampus Multi-Ruang</span>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-[#2B211B]">🗺️ Peta Ruang Belajar Kampus</h3>
+        </div>
+        <button type="button" class="btn-close-modal w-8 h-8 rounded-xl hover:bg-black/5 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <div id="campus-map-grid" class="p-5 overflow-y-auto soft-scroll grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Dirender oleh renderCampusMap() -->
+      </div>
+    </div>
+
+    <!-- MODAL A: LEMARI AVATAR & EDIT AKUN -->
+    <div id="modal-wardrobe" class="modal-box hidden bg-white rounded-3xl shadow-2xl border border-[#E5DAC8] w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-pop">
+      <div class="px-5 py-3.5 bg-[#FAF7F2] border-b border-[#E5DAC8] flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-[#2B211B]">👕 Profil Akun &amp; Lemari Avatar</h3>
+          <p class="text-xs text-[#7A6855]">Semua perubahan tersimpan otomatis ke akunmu di cloud.</p>
+        </div>
+        <button type="button" class="btn-close-modal w-8 h-8 rounded-xl hover:bg-black/5 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto soft-scroll grid grid-cols-1 md:grid-cols-12 gap-5">
+        <div class="md:col-span-4 bg-gradient-to-b from-[#FFFDF9] to-[#F3E9D9] rounded-2xl border border-[#E6DAC7] p-4 flex flex-col items-center justify-between">
+          <canvas id="wardrobe-avatar-canvas" class="w-52 h-60"></canvas>
+          <div id="wardrobe-sync-badge" class="hidden my-1 px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[11px] font-semibold text-indigo-700 text-center">
+            ✨ Tersinkronisasi dengan Hijab
+          </div>
+          <div class="w-full space-y-2 mt-2">
+            <button id="btn-wardrobe-randomize" type="button" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-amber-50 border border-[#DFD2BE] text-xs font-bold text-[#5C4B3B] transition cursor-pointer">
+              🎲 Acak Gaya
+            </button>
+            <div class="p-2.5 rounded-xl bg-white/80 border border-[#E6DAC7] text-[10px] text-[#7A6855] break-all">
+              <strong class="text-[#2B211B]">ID Akun Cloud:</strong> <span id="wardrobe-uid-text">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="md:col-span-8 space-y-3">
+          <div id="wardrobe-customizer-mount" class="bg-[#FAF7F2] rounded-2xl border border-[#E6DAC7] p-3.5"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-[#FAF7F2] border-t border-[#E5DAC8] flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-logout-wardrobe" type="button" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm transition cursor-pointer">🚪 Keluar Ruang / Ganti Akun</button>
+        <button id="btn-save-wardrobe" type="button" class="btn-close-modal px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm cursor-pointer">💾 Simpan &amp; Kembali</button>
+      </div>
+    </div>
+
+    <!-- MODAL B: MODUL 1 — RUMUSKAN PERTANYAAN KULIAH (TERSTRUKTUR + BEBAS) -->
+    <div id="modal-meja-rumus" class="modal-box hidden bg-white rounded-3xl shadow-2xl border border-[#E5DAC8] w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden animate-pop">
+      <div class="px-5 py-3.5 bg-indigo-50/70 border-b border-indigo-100 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Modul 1 · Question Formulation Pathway (Dunia Perkuliahan)</span>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-[#2B211B]">📝 Rumuskan Pertanyaan Kuliah &amp; Mulai Diskusi</h3>
+        </div>
+        <button type="button" class="btn-close-modal w-8 h-8 rounded-xl hover:bg-black/5 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto soft-scroll grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 space-y-3.5">
+          <div id="qfp-followup-notice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <strong>Pertanyaan Lanjutan:</strong> Konteks sebelumnya sudah terisi. Kamu bebas menambahkan detail baru atau menanyakan lanjutan di thread diskusi.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="q-topic" class="block text-xs font-bold text-[#2B211B] mb-1">1. Bidang / Mata Kuliah *</label>
+              <select id="q-topic" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">-- Pilih Bidang Perkuliahan --</option>
+                <option value="Skripsi & Tugas Akhir">Skripsi &amp; Tugas Akhir</option>
+                <option value="Metodologi Penelitian">Metodologi Penelitian</option>
+                <option value="Statistika & Olah Data">Statistika &amp; Olah Data</option>
+                <option value="Evaluasi & Desain Pembelajaran">Evaluasi &amp; Desain Pembelajaran</option>
+                <option value="Pemrograman & Sistem Informasi">Pemrograman &amp; Sistem Informasi</option>
+                <option value="Desain & Media Digital">Desain &amp; Media Digital</option>
+                <option value="Manajemen, Bisnis & Ekonomi">Manajemen, Bisnis &amp; Ekonomi</option>
+                <option value="Hukum, Sosial & Humaniora">Hukum, Sosial &amp; Humaniora</option>
+                <option value="KRS, Magang & Kehidupan Kampus">KRS, Magang &amp; Kehidupan Kampus</option>
+                <option value="Lainnya (Topik Bebas)">Lainnya (Topik Bebas)</option>
+              </select>
+            </div>
+            <div>
+              <label for="q-helptype" class="block text-xs font-bold text-[#2B211B] mb-1">2. Jenis Bantuan yang Dibutuhkan *</label>
+              <select id="q-helptype" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">-- Pilih Jenis Bantuan --</option>
+                <option value="Penjelasan Konsep">Penjelasan Konsep</option>
+                <option value="Contoh Pengerjaan">Contoh Pengerjaan</option>
+                <option value="Umpan Balik Draf / Skripsi">Umpan Balik Draf / Skripsi</option>
+                <option value="Troubleshooting Teknis / Olah Data">Troubleshooting Teknis / Olah Data</option>
+                <option value="Diskusi Bebas & Bertukar Pengalaman">Diskusi Bebas &amp; Bertukar Pengalaman</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="q-custom-course" class="block text-xs font-bold text-[#2B211B] mb-1">Nama Mata Kuliah / Judul Kasus <span class="font-normal text-slate-400">(Bebas ditulis)</span></label>
+            <input id="q-custom-course" type="text" placeholder="cth. Bab 3 Metodologi Kuantitatif / Tugas Basis Data / Magang MBKM..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label for="q-specific" class="block text-xs font-bold text-[#2B211B] mb-1">3. Bagian Spesifik yang Ingin Ditanyakan *</label>
+            <textarea id="q-specific" rows="3" placeholder="Jelaskan kendala kuliahmu secara spesifik (tidak harus kaku, tuliskan saja inti kebingunganmu)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div>
+            <label for="q-tried" class="block text-xs font-bold text-[#2B211B] mb-1">4. Apa yang Sudah Dicoba Sejauh Ini? *</label>
+            <textarea id="q-tried" rows="2" placeholder="cth. Sudah baca 3 jurnal di Google Scholar / sudah coba uji SPSS tapi hasilnya tidak signifikan..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div>
+            <label for="q-context" class="block text-xs font-bold text-[#2B211B] mb-1">5. Lampiran Konteks / Catatan Tambahan <span class="font-normal text-slate-400">(Opsional)</span></label>
+            <input id="q-context" type="text" placeholder="cth. Target deadline Jumat, pakai referensi APA 7..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+
+        <!-- Pratinjau & Skor Kejelasan -->
+        <div class="lg:col-span-5 bg-[#FAF7F2] rounded-2xl border border-[#E5DAC8] p-4 flex flex-col justify-between space-y-4">
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                <span class="text-[#2B211B]">Skor Kejelasan Pertanyaan</span>
+                <span id="q-clarity-val" class="text-indigo-600 text-sm">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="q-clarity-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+              <p id="q-clarity-tip" class="text-[11px] text-[#6E5D4D] mt-1.5">Pertanyaan yang jelas memudahkan sesama mahasiswa memberi jawaban tepat sasaran.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-white border border-slate-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Sebelum (Umum / Kurang Terarah)</div>
+                <p id="q-preview-before" class="text-xs text-slate-500 italic">"Aku bingung sama tugas kuliah ini, ada yang bisa bantu?"</p>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 mb-1">Sesudah (Siap Diajukan ke Rekan &amp; Forum)</div>
+                <div id="q-preview-after" class="text-xs text-slate-800 whitespace-pre-line leading-relaxed">Mulai isi form di sebelah kiri untuk merangkai pertanyaanmu.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2">
+            <button id="btn-publish-thread" type="button" class="w-full px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
+              🚀 Publikasikan ke Forum &amp; Cari Rekan Relevan →
+            </button>
+            <button id="btn-copy-q" type="button" class="w-full px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-bold transition cursor-pointer">
+              📋 Salin Teks Pertanyaan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL C: MODUL 2 — CARI REKAN SEBAYA NYATA (TANPA BOT, REAL-TIME) -->
+    <div id="modal-area-rekan" class="modal-box hidden bg-white rounded-3xl shadow-2xl border border-[#E5DAC8] w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden animate-pop">
+      <div class="px-5 py-3.5 bg-amber-50/70 border-b border-amber-100 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Modul 2 · Peer Help-Matching (100% Mahasiswa Nyata, Tanpa Bot)</span>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-[#2B211B]">🤝 Pencocokan Mahasiswa Sebaya</h3>
+        </div>
+        <button type="button" class="btn-close-modal w-8 h-8 rounded-xl hover:bg-black/5 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto soft-scroll space-y-4">
+        <div id="peer-active-q-box" class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC8] text-xs"></div>
+
+        <div class="px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2">
+          <span>🛡️</span>
+          <span><strong>Proteksi Kuota Beban Mingguan:</strong> Setiap mahasiswa memiliki batas 3 bantuan/minggu agar permintaan tidak menumpuk di satu orang. Semua daftar di bawah adalah akun mahasiswa nyata yang terdaftar di ruang ini.</span>
+        </div>
+
+        <div id="peer-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- MODAL E: MODUL 3 — FORUM DISKUSI LANJUTAN & PAPAN TUNTAS (FREE FOLLOW-UP Q&A) -->
+    <div id="modal-papan-tuntas" class="modal-box hidden bg-white rounded-3xl shadow-2xl border border-[#E5DAC8] w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden animate-pop">
+      <div class="px-5 py-3.5 bg-emerald-50/80 border-b border-emerald-100 flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Modul 3 · Help-to-Resolution Tracker &amp; Tanya-Jawab Lanjutan Bebas</span>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-[#2B211B]">💬 Forum Diskusi Kuliah &amp; Papan Tuntas</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-new-q-from-tracker" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition cursor-pointer">+ Tanya Baru</button>
+          <button type="button" class="btn-close-modal w-8 h-8 rounded-xl hover:bg-black/5 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <div class="p-5 overflow-y-auto soft-scroll space-y-4">
+        <!-- Filter Tab: Semua Diskusi Kampus vs Kasus Saya -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 bg-[#FAF7F2] p-1 rounded-xl border border-[#E5DAC8]">
+            <button id="tab-tracker-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer">🌐 Semua Diskusi Kampus</button>
+            <button id="tab-tracker-mine" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-[#6E5D4D] hover:bg-white cursor-pointer">📌 Pertanyaan Saya</button>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="px-2.5 py-1 rounded-lg bg-[#FAF7F2] border border-[#E5DAC8]">Total: <strong id="tr-stat-total">0</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">Tuntas: <strong id="tr-stat-rate">0%</strong></span>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800">Kecocokan: <strong id="tr-stat-fit">—</strong></span>
+          </div>
+        </div>
+
+        <!-- Daftar Thread Diskusi & Pelacakan Penyelesaian -->
+        <div id="tracker-cards-list" class="space-y-4"></div>
+      </div>
+    </div>
+
+    <!-- MODAL F: INFO KONSEP & AKUN -->
+    <div id="modal-concept" class="modal-box hidden bg-white rounded-3xl shadow-2xl border border-[#E5DAC8] w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-pop">
+      <div class="px-5 py-3.5 bg-[#FAF7F2] border-b border-[#E5DAC8] flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-extrabold text-base sm:text-lg text-[#2B211B]">📘 Landasan Akademik &amp; Info Sistem</h3>
+          <p class="text-xs text-[#7A6855]">Ruang Sebaya (BantuSebaya) · Academic Help-Seeking Multi-Ruang</p>
+        </div>
+        <button type="button" class="btn-close-modal w-8 h-8 rounded-xl hover:bg-black/5 flex items-center justify-center text-slate-500 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto soft-scroll space-y-4 text-xs sm:text-sm text-[#4A3C31] leading-relaxed">
+        <div>
+          <h4 class="font-display font-bold text-[#2B211B] mb-1">A. Latar Belakang &amp; 3 Kesenjangan Masalah</h4>
+          <p>Dalam pembelajaran digital di perguruan tinggi, pencarian bantuan dari teman sebaya sering terputus pada tiga tahap: (1) mahasiswa belum mampu merumuskan kesulitannya menjadi pertanyaan yang jelas, (2) belum mengetahui siapa rekan sebaya yang paling relevan tanpa membebani anggota tertentu, dan (3) setelah menerima jawaban, belum ada mekanisme untuk menindaklanjuti dengan pertanyaan lanjutan serta mengecek apakah solusi benar-benar menuntaskan masalah.</p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-[#2B211B] mb-1.5">B. Tiga Inovasi Terintegrasi</h4>
+          <div class="overflow-x-auto rounded-xl border border-[#E5DAC8]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-[#FAF7F2] text-[#2B211B]">
+                <tr>
+                  <th class="p-2.5 border-b border-[#E5DAC8]">Modul</th>
+                  <th class="p-2.5 border-b border-[#E5DAC8]">Fokus &amp; Pertanyaan Inti</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-[#F0E8DA]">
+                  <td class="p-2.5 font-bold text-indigo-700">1. Question Formulation Pathway</td>
+                  <td class="p-2.5">Bagaimana menjelaskan kesulitan kuliah agar mudah dibantu?</td>
+                </tr>
+                <tr class="border-b border-[#F0E8DA]">
+                  <td class="p-2.5 font-bold text-amber-800">2. Peer Help-Matching</td>
+                  <td class="p-2.5">Siapa sesama mahasiswa yang paling relevan untuk membantu (dengan proteksi kuota)?</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-bold text-emerald-700">3. Help-to-Resolution Tracker</td>
+                  <td class="p-2.5">Apakah bantuan tersebut benar-benar menyelesaikan masalah (dilengkapi tanya-jawab lanjutan bebas)?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-[#2B211B] mb-1">C. Rujukan Literatur</h4>
+          <ul class="list-disc pl-5 space-y-1 text-xs">
+            <li>Li, R., Che Hassan, N., &amp; Saharuddin, N. (2023). <em>College Student’s Academic Help-Seeking Behavior: A Systematic Literature Review</em>. Behavioral Sciences, 13(8), 637.</li>
+            <li>Yang, F., &amp; Stefaniak, J. (2023). <em>A Systematic Review of Studies Exploring Help-Seeking Strategies in Online Learning Environments</em>. Online Learning, 27(1), 107–126.</li>
+          </ul>
+        </div>
+        <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#E5DAC8] text-xs space-y-1">
+          <div><strong>ID Akun Cloud Aktif:</strong> <code id="concept-uid-text" class="text-indigo-700 break-all">—</code></div>
+          <div class="text-[#7A6855]">Buka halaman ini di tab atau perangkat lain untuk menguji eksplorasi multi-pemain real-time &amp; tanya-jawab sebaya secara langsung.</div>
+        </div>
+        <div class="pt-2 border-t border-[#E5DAC8] flex justify-end">
+          <button id="btn-logout-account" type="button" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">🚪 Keluar Ruang / Ganti Akun</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-stack" class="fixed bottom-16 right-4 z-50 flex flex-col gap-2 max-w-xs w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- =========================================================================
+       4. SCRIPT UTAMA (FIREBASE MULTIPLAYER + MULTI-ROOM + VOICE MIC + AVATAR)
+       ========================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+     * BAGIAN 1: INISIALISASI CLOUD (AUTH & FIRESTORE STRICT PATHS)
+     * ========================================================================= */
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'ruang-sebaya-kampus-v3';
+
+    // KONFIGURASI HOSTING PUBLIK (Opsional untuk Netlify / Vercel / GitHub Pages):
+    // Jika ingin fitur multiplayer & simpan akun cloud aktif di domainmu sendiri,
+    // ganti `null` di bawah dengan objek firebaseConfig dari Firebase Console (Web App).
+    const PUBLIC_FIREBASE_CONFIG = null;
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudReady = false;
+
+    const UNIVERSITY_SKILLS = [
+      'Skripsi & Tugas Akhir',
+      'Metodologi Penelitian',
+      'Statistika & Olah Data',
+      'Evaluasi & Desain Pembelajaran',
+      'Pemrograman & Sistem Informasi',
+      'Desain & Media Digital',
+      'Manajemen, Bisnis & Ekonomi',
+      'Hukum, Sosial & Humaniora',
+      'KRS, Magang & Kehidupan Kampus'
+    ];
+
+    /* =========================================================================
+     * BAGIAN 2: KATALOG AVATAR MODERN & SINKRONISASI LAYER ANTI-TIMPA
+     * ========================================================================= */
+    const SKIN_TONES = [
+      { id: 'porcelain', label: 'Porcelain Cerah', fill: '#FFE7D6', shade: '#F2C8AE' },
+      { id: 'fair',      label: 'Cerah Hangat',    fill: '#FCD7BC', shade: '#E8B794' },
+      { id: 'light',     label: 'Kuning Langsat',  fill: '#F3C59F', shade: '#DCA379' },
+      { id: 'tan',       label: 'Sawo Matang',     fill: '#DBA279', shade: '#BE8258' },
+      { id: 'warm',      label: 'Cokelat Hangat',  fill: '#B87C54', shade: '#99603B' },
+      { id: 'deep',      label: 'Eksotis Gelap',   fill: '#865236', shade: '#673B23' }
+    ];
+
+    const EYE_COLORS = [
+      { id: 'espresso', label: 'Cokelat Tua',   fill: '#382419', hi: '#7B533E' },
+      { id: 'hazel',    label: 'Hazel Amber',   fill: '#784A1E', hi: '#C98A3A' },
+      { id: 'charcoal', label: 'Abu Gelap',     fill: '#2B303A', hi: '#64748B' },
+      { id: 'ocean',    label: 'Biru Laut',     fill: '#1E4E79', hi: '#5BA4E6' },
+      { id: 'emerald',  label: 'Hijau Zamrud',  fill: '#1E5B45', hi: '#4EB88D' },
+      { id: 'violet',   label: 'Ungu Amethyst', fill: '#4E2A75', hi: '#9D73D1' }
+    ];
+
+    const HAIR_STYLES = [
+      { id: 'wolfcut',        label: 'Wolf Cut Shaggy',      isHijab: false },
+      { id: 'comma',          label: 'Comma Hair Korea',     isHijab: false },
+      { id: 'twoblock',       label: 'Two-Block Messy',      isHijab: false },
+      { id: 'curtain',        label: 'Curtain Bangs',        isHijab: false },
+      { id: 'hime',           label: 'Long Straight / Hime', isHijab: false },
+      { id: 'spacebuns',      label: 'Twin Space Buns',      isHijab: false },
+      { id: 'highpony',       label: 'High Ponytail',        isHijab: false },
+      { id: 'wavybob',        label: 'Wavy Bob Layer',       isHijab: false },
+      { id: 'curlyfluff',     label: 'Curly Fluffy',         isHijab: false },
+      { id: 'hijab_pashmina', label: 'Hijab Pashmina Lilit', isHijab: true  },
+      { id: 'hijab_casual',   label: 'Hijab Kasual Instan',  isHijab: true  },
+      { id: 'hijab_turban',   label: 'Hijab Chic Turban',    isHijab: true  }
+    ];
+
+    const HAIR_COLORS = [
+      { id: 'ink',       label: 'Hitam Pekat',     fill: '#1F1E24', hi: '#42404D' },
+      { id: 'espresso',  label: 'Espresso',        fill: '#3B2820', hi: '#664739' },
+      { id: 'chestnut',  label: 'Kastanye Hangat', fill: '#73412B', hi: '#A36143' },
+      { id: 'honey',     label: 'Honey Blonde',    fill: '#C79B58', hi: '#E6C282' },
+      { id: 'ash',       label: 'Ash Silver',      fill: '#676E7D', hi: '#98A1B3' },
+      { id: 'burgundy',  label: 'Burgundy Wine',   fill: '#6E2639', hi: '#A3435C' },
+      { id: 'midnight',  label: 'Midnight Blue',   fill: '#233559', hi: '#42619C' },
+      { id: 'matcha',    label: 'Matcha Sage',     fill: '#4C6B57', hi: '#759E84' },
+      { id: 'lavender',  label: 'Soft Lavender',   fill: '#7E6BA8', hi: '#AEA0D4' },
+      { id: 'dusty',     label: 'Dusty Rose',      fill: '#A35C6E', hi: '#CF8698' },
+      { id: 'cream_hjb', label: 'Milo / Oat',      fill: '#B89F86', hi: '#DAC5B0' }
+    ];
+
+    const EXPRESSIONS = [
+      { id: 'cheerful', label: 'Ceria Lebar' },
+      { id: 'friendly', label: 'Senyum Hangat' },
+      { id: 'smirk',    label: 'Cool / Smirk' },
+      { id: 'wink',     label: 'Kedip Wink 😉' },
+      { id: 'focused',  label: 'Fokus Serius' },
+      { id: 'curious',  label: 'Penasaran' }
+    ];
+
+    const OUTFITS = [
+      { id: 'varsity',     label: 'Jaket Varsity Kampus' },
+      { id: 'hoodie',      label: 'Oversized Hoodie' },
+      { id: 'vest_shirt',  label: 'Knit Vest + Kemeja' },
+      { id: 'batik_outer', label: 'Outer Batik Modern' },
+      { id: 'layered_tee', label: 'Oversized Tee + Inner' },
+      { id: 'bomber',      label: 'Cropped Bomber' },
+      { id: 'blazer',      label: 'Turtleneck + Blazer' },
+      { id: 'overall',     label: 'Denim Overall' }
+    ];
+
+    const OUTFIT_COLORS = [
+      { id: 'charcoal',   label: 'Street Charcoal', main: '#2C2B30', secondary: '#E8E4DC', accent: '#F59E0B' },
+      { id: 'indigo',     label: 'Campus Indigo',   main: '#3B499F', secondary: '#F8FAFC', accent: '#93C5FD' },
+      { id: 'sage',       label: 'Matcha Olive',    main: '#4C6653', secondary: '#F5EFE6', accent: '#D9B982' },
+      { id: 'terracotta', label: 'Terracotta',      main: '#BA5A40', secondary: '#FFF8F1', accent: '#FCD34D' },
+      { id: 'oat',        label: 'Oatmeal Cream',   main: '#D6C4AE', secondary: '#FFFFFF', accent: '#7A5C43' },
+      { id: 'denim',      label: 'Sky Denim',       main: '#3E648E', secondary: '#F1F5F9', accent: '#FBBF24' },
+      { id: 'berry',      label: 'Berry Plum',      main: '#7A3E58', secondary: '#FDF2F8', accent: '#F9A8D4' },
+      { id: 'lavender',   label: 'Lilac Pastel',    main: '#7E72B5', secondary: '#F5F3FF', accent: '#FDE68A' },
+      { id: 'mustard',    label: 'Warm Mustard',    main: '#C78A2C', secondary: '#FFFDF7', accent: '#2B211B' },
+      { id: 'forest',     label: 'Emerald Forest',  main: '#1F5C4D', secondary: '#ECFDF5', accent: '#A7F3D0' }
+    ];
+
+    const BOTTOMS = [
+      { id: 'cargo',         label: 'Celana Cargo Baggy', color: '#3B3F36' },
+      { id: 'baggy_jeans',   label: 'Baggy Denim Jeans',  color: '#3D5A80' },
+      { id: 'pleated_skirt', label: 'Rok Plisket + Kaos Kaki', color: '#2E3240' },
+      { id: 'long_skirt',    label: 'Rok Panjang A-Line', color: '#59483D' },
+      { id: 'chinos',        label: 'Celana Chino Krem',  color: '#B59B7D' },
+      { id: 'shorts',        label: 'Street Shorts + Socks', color: '#2F3035' }
+    ];
+
+    const SHOES = [
+      { id: 'hightop', label: 'Sneakers High-Top' },
+      { id: 'chunky',  label: 'Chunky Street Sneakers' },
+      { id: 'loafers', label: 'Loafers Kampus' },
+      { id: 'boots',   label: 'Combat Boots' }
+    ];
+
+    const HEADGEARS = [
+      { id: 'none',      label: 'Tanpa Hiasan',          hijabCompat: true  },
+      { id: 'cap',       label: 'Baseball Cap Street',   hijabCompat: true  },
+      { id: 'bucket',    label: 'Bucket Hat Kasual',     hijabCompat: true  },
+      { id: 'headphone', label: 'Wireless Headphone',    hijabCompat: true  },
+      { id: 'beret',     label: 'Topi Beret Estetik',    hijabCompat: true  },
+      { id: 'bandana',   label: 'Ikat Kepala Batik',     hijabCompat: false },
+      { id: 'beanie',    label: 'Beanie Kupluk Rajut',   hijabCompat: false },
+      { id: 'hairclips', label: 'Jepit Bintang Gen-Z',   hijabCompat: false }
+    ];
+
+    const GLASSES = [
+      { id: 'none',         label: 'Tanpa Kacamata' },
+      { id: 'round_gold',   label: 'Bulat Tipis Emas' },
+      { id: 'square_clear', label: 'Kotak Transparan' },
+      { id: 'cat_eye',      label: 'Cat-Eye Stylish' },
+      { id: 'y2k_shades',   label: 'Y2K Tinted Shades' }
+    ];
+
+    const BODY_ACCESSORIES = [
+      { id: 'none',      label: 'Tanpa Aksesori' },
+      { id: 'totebag',   label: 'Tote Bag Kanvas' },
+      { id: 'crossbody', label: 'Chest Bag Streetwear' },
+      { id: 'camera',    label: 'Kamera Analog' },
+      { id: 'nusantara', label: 'Ransel + Selendang Batik' },
+      { id: 'lanyard',   label: 'Lanyard ID Mahasiswa' },
+      { id: 'scarf',     label: 'Syal Rajut Estetik' }
+    ];
+
+    function isHijabStyle(hairId) {
+      const found = HAIR_STYLES.find(h => h.id === hairId);
+      return !!(found && found.isHijab);
+    }
+
+    function syncAvatarConfig(cfg) {
+      let adjusted = false;
+      if (!cfg.eyeColor) cfg.eyeColor = 'espresso';
+      if (!cfg.bottom) cfg.bottom = 'cargo';
+      if (!cfg.shoes) cfg.shoes = 'chunky';
+      if (!HAIR_STYLES.some(h => h.id === cfg.hairStyle)) cfg.hairStyle = 'wolfcut';
+      if (!OUTFITS.some(o => o.id === cfg.outfit)) cfg.outfit = 'varsity';
+      if (!OUTFIT_COLORS.some(c => c.id === cfg.outfitColor)) cfg.outfitColor = 'indigo';
+      if (!HEADGEARS.some(h => h.id === cfg.headgear)) cfg.headgear = 'none';
+      if (!GLASSES.some(g => g.id === cfg.glasses)) cfg.glasses = 'none';
+      if (!BODY_ACCESSORIES.some(b => b.id === cfg.bodyAcc)) cfg.bodyAcc = 'none';
+
+      if (isHijabStyle(cfg.hairStyle)) {
+        const hg = HEADGEARS.find(h => h.id === cfg.headgear);
+        if (hg && !hg.hijabCompat) {
+          cfg.headgear = 'none';
+          adjusted = true;
+        }
+      }
+      return adjusted;
+    }
+
+    function createDefaultAvatar() {
+      return {
+        skin: 'light', eyeColor: 'espresso', hairStyle: 'wolfcut', hairColor: 'espresso',
+        expression: 'cheerful', outfit: 'varsity', outfitColor: 'indigo',
+        bottom: 'cargo', shoes: 'chunky', headgear: 'headphone', glasses: 'none', bodyAcc: 'crossbody'
+      };
+    }
+
+    function randomizeAvatarConfig() {
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)].id;
+      const cfg = {
+        skin: pick(SKIN_TONES), eyeColor: pick(EYE_COLORS), hairStyle: pick(HAIR_STYLES),
+        hairColor: pick(HAIR_COLORS), expression: pick(EXPRESSIONS), outfit: pick(OUTFITS),
+        outfitColor: pick(OUTFIT_COLORS), bottom: pick(BOTTOMS), shoes: pick(SHOES),
+        headgear: pick(HEADGEARS), glasses: pick(GLASSES), bodyAcc: pick(BODY_ACCESSORIES)
+      };
+      syncAvatarConfig(cfg);
+      return cfg;
+    }
+
+    /* =========================================================================
+     * BAGIAN 3: RENDERER AVATAR CHIBI MODERN
+     * ========================================================================= */
+    const INK = '#261D18';
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    function drawBatikPattern(ctx, x, y, w, h) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      ctx.fillStyle = '#242D3C'; ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = '#E6BC73';
+      const step = 6;
+      for (let py = y - 2; py < y + h + 4; py += step) {
+        for (let px = x - 2; px < x + w + 4; px += step) {
+          ctx.beginPath();
+          ctx.moveTo(px + 3, py); ctx.lineTo(px + 6, py + 3);
+          ctx.lineTo(px + 3, py + 6); ctx.lineTo(px, py + 3); ctx.closePath(); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawShoeItem(ctx, x, y, shoeType, accentCol) {
+      ctx.save();
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+      if (shoeType === 'chunky') {
+        ctx.fillStyle = '#FFFDF9'; roundRectPath(ctx, x - 6.5, y - 7.5, 14.5, 8.5, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = accentCol; roundRectPath(ctx, x - 4, y - 6.2, 7, 3.2, 1.5); ctx.fill();
+        ctx.fillStyle = '#E2E8F0'; roundRectPath(ctx, x - 6.8, y - 2.4, 15, 3.5, 1.8); ctx.fill(); ctx.stroke();
+      } else if (shoeType === 'loafers') {
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x - 4, y - 10, 8, 4.5);
+        ctx.fillStyle = '#3B2820'; roundRectPath(ctx, x - 5.5, y - 6.5, 13, 7, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#C99B52'; ctx.fillRect(x - 1, y - 5.2, 4, 1.8);
+      } else if (shoeType === 'boots') {
+        ctx.fillStyle = '#232226';
+        roundRectPath(ctx, x - 5.5, y - 11.5, 11, 7, 2); ctx.fill(); ctx.stroke();
+        roundRectPath(ctx, x - 6, y - 6.5, 13.5, 7, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#F59E0B'; ctx.fillRect(x - 5.5, y - 1.5, 12.5, 1.4);
+      } else {
+        ctx.fillStyle = '#FFFDF9';
+        roundRectPath(ctx, x - 5.5, y - 9.5, 10.5, 5.5, 2.5); ctx.fill(); ctx.stroke();
+        roundRectPath(ctx, x - 6, y - 6.5, 13.5, 7, 3.2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = accentCol; ctx.fillRect(x - 2, y - 5.5, 5, 2.2);
+        ctx.fillStyle = '#2B211B'; ctx.fillRect(x - 5.2, y - 1.6, 12, 1.8);
+      }
+      ctx.restore();
+    }
+
+    function drawChibiAvatar(ctx, x, y, rawCfg, anim = {}) {
+      const cfg = { ...rawCfg };
+      syncAvatarConfig(cfg);
+
+      const scale = anim.scale || 1;
+      const facing = anim.facing === -1 ? -1 : 1;
+      const isWalking = !!anim.isWalking;
+      const isSitting = !!anim.isSitting;
+      const walkPhase = anim.walkPhase || 0;
+      const time = anim.time || 0;
+      const showShadow = anim.showShadow !== false;
+      const isSpeaking = !!anim.isSpeaking;
+
+      const skin = SKIN_TONES.find(s => s.id === cfg.skin) || SKIN_TONES[2];
+      const eyeCol = EYE_COLORS.find(e => e.id === cfg.eyeColor) || EYE_COLORS[0];
+      const hairCol = HAIR_COLORS.find(c => c.id === cfg.hairColor) || HAIR_COLORS[1];
+      const outCol = OUTFIT_COLORS.find(c => c.id === cfg.outfitColor) || OUTFIT_COLORS[1];
+      const bottomObj = BOTTOMS.find(b => b.id === cfg.bottom) || BOTTOMS[0];
+      const hijab = isHijabStyle(cfg.hairStyle);
+
+      const breath = Math.sin(time * 2.4) * 1.0;
+      const walkBounce = isWalking ? Math.abs(Math.sin(walkPhase)) * 2.6 : 0;
+      const legSwing = isWalking ? Math.sin(walkPhase) * 6 : 0;
+      const armSwing = isWalking ? Math.sin(walkPhase) * 7 : 0;
+      const blinkCycle = (time + (anim.blinkOffset || 0)) % 4.0;
+      const isBlinking = (blinkCycle > 3.85 && blinkCycle < 3.98);
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      // Voice Ring Animasi di lantai saat On Mic & Berbicara
+      if (isSpeaking) {
+        const pulse = (Math.sin(time * 10) + 1) * 0.5;
+        ctx.strokeStyle = `rgba(16, 185, 129, ${0.45 + pulse * 0.45})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 24 + pulse * 6, 9 + pulse * 3, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      if (showShadow) {
+        ctx.fillStyle = 'rgba(38, 29, 24, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(0, isSitting ? 2 : 0, isSitting ? 18 : 17 - walkBounce * 0.4, isSitting ? 6 : 5.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.scale(facing, 1);
+      const sitDrop = isSitting ? 8 : 0;
+      const upperY = -walkBounce + breath + sitDrop;
+
+      // Back Accessory
+      if (cfg.bodyAcc === 'nusantara') {
+        ctx.save(); ctx.translate(-12, -36 + upperY);
+        ctx.fillStyle = '#5B5942'; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+        roundRectPath(ctx, -11, -10, 17, 24, 6); ctx.fill(); ctx.stroke();
+        drawBatikPattern(ctx, -10, -16, 15, 7);
+        roundRectPath(ctx, -10, -16, 15, 7, 3); ctx.stroke();
+        ctx.restore();
+      }
+      if (cfg.outfit === 'hoodie') {
+        ctx.save(); ctx.translate(0, -45 + upperY);
+        ctx.fillStyle = outCol.main; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.ellipse(-4, 2, 16, 8, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Back Hair / Hijab
+      ctx.save(); ctx.translate(0, -59 + upperY);
+      ctx.fillStyle = hairCol.fill; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      if (hijab) {
+        ctx.beginPath(); ctx.arc(0, -1, 24.5, Math.PI * 0.85, Math.PI * 2.15);
+        ctx.lineTo(22, 23); ctx.quadraticCurveTo(0, 30, -22, 23); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (cfg.hairStyle === 'wolfcut') {
+        ctx.beginPath(); ctx.moveTo(-22, -2); ctx.lineTo(-27, 13); ctx.lineTo(-19, 17); ctx.lineTo(-23, 25);
+        ctx.lineTo(-10, 21); ctx.lineTo(0, 26); ctx.lineTo(10, 21); ctx.lineTo(23, 25); ctx.lineTo(19, 17);
+        ctx.lineTo(27, 13); ctx.lineTo(22, -2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (cfg.hairStyle === 'hime') {
+        ctx.beginPath(); ctx.moveTo(-22, -4); ctx.lineTo(-24, 34); ctx.quadraticCurveTo(0, 38, 24, 34); ctx.lineTo(22, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (cfg.hairStyle === 'spacebuns') {
+        ctx.beginPath(); ctx.arc(-21, -15, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(21, -15, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (cfg.hairStyle === 'highpony') {
+        ctx.beginPath(); ctx.moveTo(-14, -14); ctx.quadraticCurveTo(-34, -16, -32, 6);
+        ctx.quadraticCurveTo(-28, 20, -20, 14); ctx.quadraticCurveTo(-22, 0, -12, -6); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (cfg.hairStyle === 'wavybob') {
+        ctx.beginPath(); ctx.moveTo(-22, -4); ctx.quadraticCurveTo(-28, 10, -21, 20);
+        ctx.quadraticCurveTo(0, 25, 21, 20); ctx.quadraticCurveTo(28, 10, 22, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Bottoms & Shoes
+      ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+      const isSkirt = (cfg.bottom === 'pleated_skirt' || cfg.bottom === 'long_skirt');
+      const isShorts = (cfg.bottom === 'shorts');
+      if (isSitting) {
+        if (isSkirt) {
+          ctx.fillStyle = bottomObj.color;
+          roundRectPath(ctx, -14, -18 + sitDrop, 28, cfg.bottom === 'long_skirt' ? 16 : 11, 4); ctx.fill(); ctx.stroke();
+        }
+        [-6, 6].forEach(lx => {
+          if (!isSkirt) {
+            ctx.fillStyle = bottomObj.color; roundRectPath(ctx, lx - 4.5, -16 + sitDrop, 11, 10, 4); ctx.fill(); ctx.stroke();
+          } else {
+            ctx.fillStyle = skin.fill; roundRectPath(ctx, lx - 3.5, -12 + sitDrop, 7, 7, 2); ctx.fill(); ctx.stroke();
+          }
+          drawShoeItem(ctx, lx + 1, -1 + sitDrop, cfg.shoes, outCol.accent);
+        });
+      } else {
+        [{ ox: -6.5, swing: -legSwing }, { ox: 6.5, swing: legSwing }].forEach(({ ox, swing }) => {
+          const footY = isWalking ? -Math.max(0, swing * 0.45) : 0;
+          const footX = ox + swing * 0.55;
+          if (isSkirt || isShorts) {
+            ctx.fillStyle = skin.fill; roundRectPath(ctx, footX - 4.2, -23, 8.4, 16, 3); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#FFFFFF'; ctx.fillRect(footX - 3.8, -13 + footY * 0.4, 7.6, 7); ctx.strokeRect(footX - 3.8, -13 + footY * 0.4, 7.6, 7);
+            if (isShorts) { ctx.fillStyle = bottomObj.color; roundRectPath(ctx, footX - 5.6, -24, 11.2, 10, 3); ctx.fill(); ctx.stroke(); }
+          } else {
+            const legW = cfg.bottom === 'chinos' ? 9.5 : 11.8;
+            ctx.fillStyle = bottomObj.color; roundRectPath(ctx, footX - legW / 2, -24, legW, 17.5 + footY * 0.3, 3.5); ctx.fill(); ctx.stroke();
+            if (cfg.bottom === 'cargo') { ctx.fillStyle = 'rgba(0,0,0,0.16)'; roundRectPath(ctx, footX - legW / 2 + 1, -18, legW - 2, 5.5, 1.5); ctx.fill(); ctx.stroke(); }
+            else if (cfg.bottom === 'baggy_jeans') { ctx.fillStyle = '#93B4D8'; ctx.fillRect(footX - legW / 2 + 0.5, -10 + footY * 0.3, legW - 1, 3.2); ctx.strokeRect(footX - legW / 2 + 0.5, -10 + footY * 0.3, legW - 1, 3.2); }
+          }
+          drawShoeItem(ctx, footX, footY, cfg.shoes, outCol.accent);
+        });
+        if (cfg.bottom === 'pleated_skirt') {
+          ctx.fillStyle = bottomObj.color; ctx.beginPath(); ctx.moveTo(-12.5, -24); ctx.lineTo(12.5, -24); ctx.lineTo(16.5, -12); ctx.lineTo(-16.5, -12); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (cfg.bottom === 'long_skirt') {
+          ctx.fillStyle = bottomObj.color; ctx.beginPath(); ctx.moveTo(-12, -24); ctx.lineTo(12, -24); ctx.lineTo(16, -6); ctx.lineTo(-16, -6); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      // Torso & Outfit
+      ctx.save(); ctx.translate(0, -35 + upperY); ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+      ctx.fillStyle = skin.shade; roundRectPath(ctx, -4.5, -15, 9, 8, 3); ctx.fill(); ctx.stroke();
+
+      const isOversized = (cfg.outfit === 'hoodie' || cfg.outfit === 'varsity' || cfg.outfit === 'layered_tee');
+      const torsoW = isOversized ? 30 : 26;
+      const torsoH = cfg.outfit === 'bomber' ? 21 : 25;
+      ctx.fillStyle = outCol.main; roundRectPath(ctx, -torsoW / 2, -10, torsoW, torsoH, 7.5); ctx.fill(); ctx.stroke();
+
+      if (cfg.outfit === 'varsity') {
+        ctx.fillStyle = outCol.secondary; ctx.fillRect(-torsoW / 2 + 1, 11, torsoW - 2, 3.5);
+        ctx.strokeStyle = outCol.secondary; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, 14); ctx.stroke();
+        ctx.fillStyle = outCol.accent; roundRectPath(ctx, 4, -5, 6.5, 6.5, 1.5); ctx.fill();
+      } else if (cfg.outfit === 'hoodie') {
+        ctx.fillStyle = 'rgba(0,0,0,0.16)'; roundRectPath(ctx, -9.5, 3, 19, 8.5, 3.5); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = outCol.secondary; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-3.5, -9); ctx.lineTo(-3.5, 0); ctx.moveTo(3.5, -9); ctx.lineTo(3.5, 0); ctx.stroke();
+      } else if (cfg.outfit === 'vest_shirt') {
+        ctx.fillStyle = outCol.secondary; ctx.beginPath(); ctx.moveTo(-7, -10); ctx.lineTo(0, -1); ctx.lineTo(7, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (cfg.outfit === 'batik_outer') {
+        ctx.fillStyle = outCol.secondary; ctx.fillRect(-5, -9.5, 10, 24);
+        drawBatikPattern(ctx, -torsoW / 2 + 1, -9, 7.5, 23); drawBatikPattern(ctx, 5.5, -9, 7.5, 23);
+        ctx.strokeStyle = INK; ctx.lineWidth = 1.5; ctx.strokeRect(-5, -9.5, 10, 24);
+      } else if (cfg.outfit === 'layered_tee') {
+        ctx.fillStyle = outCol.secondary; roundRectPath(ctx, -7, -4, 14, 9, 2); ctx.fill();
+        ctx.fillStyle = outCol.accent; ctx.fillRect(-5, -2, 10, 2.5);
+      } else if (cfg.outfit === 'bomber') {
+        ctx.fillStyle = outCol.secondary; ctx.fillRect(-11, 10, 22, 5); ctx.strokeRect(-11, 10, 22, 5);
+        ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, 10); ctx.stroke();
+      } else if (cfg.outfit === 'blazer') {
+        ctx.fillStyle = outCol.secondary; roundRectPath(ctx, -5.5, -12, 11, 26, 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = outCol.main;
+        ctx.beginPath(); ctx.moveTo(-12, -10); ctx.lineTo(-4, 5); ctx.lineTo(-12, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(12, -10); ctx.lineTo(4, 5); ctx.lineTo(12, 5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (cfg.outfit === 'overall') {
+        ctx.fillStyle = outCol.secondary; roundRectPath(ctx, -torsoW / 2, -10, torsoW, torsoH, 7.5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = outCol.main;
+        ctx.fillRect(-9, -10, 3.8, 12); ctx.strokeRect(-9, -10, 3.8, 12);
+        ctx.fillRect(5.2, -10, 3.8, 12); ctx.strokeRect(5.2, -10, 3.8, 12);
+        roundRectPath(ctx, -10.5, -1, 21, 16, 3); ctx.fill(); ctx.stroke();
+      }
+
+      // Body Accessories Front
+      if (cfg.bodyAcc === 'totebag') {
+        ctx.strokeStyle = '#E8DEC9'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(9, -10); ctx.lineTo(13, 6); ctx.stroke();
+        ctx.fillStyle = '#F5EFE2'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6; roundRectPath(ctx, 7, 5, 13, 15, 2.5); ctx.fill(); ctx.stroke();
+      } else if (cfg.bodyAcc === 'crossbody') {
+        ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.moveTo(-11, -10); ctx.lineTo(11, 10); ctx.stroke();
+        ctx.fillStyle = '#334155'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6; roundRectPath(ctx, -4, -3, 13, 9, 3); ctx.fill(); ctx.stroke();
+      } else if (cfg.bodyAcc === 'camera') {
+        ctx.strokeStyle = '#4A3728'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-6, -10); ctx.lineTo(0, 1); ctx.lineTo(6, -10); ctx.stroke();
+        ctx.fillStyle = '#27272A'; ctx.strokeStyle = INK; ctx.lineWidth = 1.5; roundRectPath(ctx, -6.5, 0, 13, 9, 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#60A5FA'; ctx.beginPath(); ctx.arc(0.5, 5, 2.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (cfg.bodyAcc === 'nusantara') {
+        ctx.fillStyle = '#5B5942'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4; roundRectPath(ctx, -11, -10, 3.8, 17, 2); ctx.fill(); ctx.stroke();
+        drawBatikPattern(ctx, 4.5, -10, 6.5, 24); ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.strokeRect(4.5, -10, 6.5, 24);
+      } else if (cfg.bodyAcc === 'lanyard') {
+        ctx.strokeStyle = '#4F46E5'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-4.5, -10); ctx.lineTo(0, 2); ctx.lineTo(4.5, -10); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4; roundRectPath(ctx, -4, 2, 8, 6.5, 1.5); ctx.fill(); ctx.stroke();
+      } else if (cfg.bodyAcc === 'scarf') {
+        ctx.fillStyle = '#C95D4B'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6;
+        roundRectPath(ctx, -12, -11, 24, 6.5, 3.2); ctx.fill(); ctx.stroke();
+        roundRectPath(ctx, 3, -6, 6.5, 14, 2.5); ctx.fill(); ctx.stroke();
+      }
+
+      // Arms
+      const sleeveCol = (cfg.outfit === 'varsity' || cfg.outfit === 'vest_shirt' || cfg.outfit === 'layered_tee' || cfg.outfit === 'overall') ? outCol.secondary : outCol.main;
+      [-1, 1].forEach(dir => {
+        ctx.save(); ctx.translate((torsoW / 2) * dir, -6);
+        ctx.rotate(isSitting ? -0.25 * dir : armSwing * 0.045 * dir);
+        ctx.fillStyle = sleeveCol; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+        roundRectPath(ctx, dir === -1 ? -4.2 : -3.8, 0, 8, 14, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = skin.fill; ctx.beginPath(); ctx.arc(0.2 * dir, 15.2, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      });
+      ctx.restore();
+
+      // Head
+      ctx.save(); ctx.translate(0, -61 + upperY);
+      if (!hijab) {
+        ctx.fillStyle = skin.fill; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.ellipse(-19.5, 3, 3.8, 4.8, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(19.5, 3, 3.8, 4.8, 0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.fillStyle = skin.fill; ctx.strokeStyle = INK; ctx.lineWidth = 2.1;
+      ctx.beginPath();
+      ctx.moveTo(0, -20.5); ctx.bezierCurveTo(15.5, -20.5, 20.5, -11, 20, 1);
+      ctx.bezierCurveTo(19.5, 12.5, 11, 18.8, 0, 19.6);
+      ctx.bezierCurveTo(-11, 18.8, -19.5, 12.5, -20, 1);
+      ctx.bezierCurveTo(-20.5, -11, -15.5, -20.5, 0, -20.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(235, 118, 112, 0.28)';
+      ctx.beginPath(); ctx.ellipse(-11, 7.2, 4, 2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(11, 7.2, 4, 2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = skin.shade; ctx.beginPath(); ctx.arc(0.5, 6.2, 1.2, 0, Math.PI * 2); ctx.fill();
+
+      const eyeY = 2.0;
+      [-7.8, 7.8].forEach((ex, idx) => {
+        if (isBlinking || (cfg.expression === 'wink' && idx === 1)) {
+          ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.arc(ex, eyeY + 1, 4.2, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(ex, eyeY, 4.6, 5.1, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = eyeCol.fill; ctx.beginPath(); ctx.ellipse(ex + 0.4, eyeY + 0.3, 3.6, 4.3, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = eyeCol.hi; ctx.beginPath(); ctx.arc(ex + 0.4, eyeY + 2.1, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(ex - 1.1, eyeY - 1.5, 1.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = INK; ctx.lineWidth = 2.1; ctx.beginPath(); ctx.arc(ex, eyeY + 0.2, 4.9, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+        }
+      });
+
+      // Alis & Mulut (bergerak saat berbicara lewat mic!)
+      ctx.strokeStyle = INK; ctx.lineWidth = 1.9; ctx.lineCap = 'round';
+      if (isSpeaking) {
+        const talkH = 2.5 + Math.abs(Math.sin(time * 18)) * 3.5;
+        ctx.fillStyle = '#D96B6B';
+        ctx.beginPath(); ctx.ellipse(0, 11.2, 4.2, talkH, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (cfg.expression === 'focused') {
+        ctx.beginPath(); ctx.moveTo(-12, -5.5); ctx.lineTo(-4.5, -3.5); ctx.moveTo(12, -5.5); ctx.lineTo(4.5, -3.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-3.2, 11.5); ctx.lineTo(3.2, 11); ctx.stroke();
+      } else if (cfg.expression === 'smirk') {
+        ctx.beginPath(); ctx.moveTo(-11.5, -5); ctx.lineTo(-4.5, -5.5); ctx.moveTo(4.5, -4); ctx.lineTo(11.5, -6.2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-3.5, 11.5); ctx.quadraticCurveTo(1.5, 12.2, 5.2, 9.2); ctx.stroke();
+      } else if (cfg.expression === 'curious') {
+        ctx.fillStyle = '#E07A7A'; ctx.beginPath(); ctx.ellipse(0, 11.5, 2.6, 3.1, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (cfg.expression === 'cheerful' || cfg.expression === 'wink') {
+        ctx.fillStyle = '#D96B6B'; ctx.beginPath(); ctx.moveTo(-5.2, 9.5); ctx.quadraticCurveTo(0, 16, 5.2, 9.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(0, 9.5, 4, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      }
+
+      // Front Hair / Hijab
+      ctx.fillStyle = hairCol.fill; ctx.strokeStyle = INK; ctx.lineWidth = 2.0;
+      if (hijab) {
+        if (cfg.hairStyle === 'hijab_turban') {
+          ctx.beginPath(); ctx.arc(0, -3, 22.8, Math.PI * 0.9, Math.PI * 2.1); ctx.quadraticCurveTo(10, -10, 0, -14); ctx.quadraticCurveTo(-10, -10, -22.8, -3); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = hairCol.hi; ctx.beginPath(); ctx.ellipse(0, -14, 15, 6.5, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = hairCol.fill; roundRectPath(ctx, -11, 17, 22, 8, 4); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(0, -1, 23, Math.PI * 0.92, Math.PI * 2.08);
+          ctx.quadraticCurveTo(22, 13, 14.5, 20.5); ctx.quadraticCurveTo(0, 25, -14.5, 20.5); ctx.quadraticCurveTo(-22, 13, -23, -1);
+          ctx.moveTo(16.8, 2); ctx.ellipse(0, 2, 16.8, 16, 0, 0, Math.PI * 2, true); ctx.fill('evenodd');
+          ctx.beginPath(); ctx.ellipse(0, 2, 16.8, 16, 0, 0, Math.PI * 2); ctx.stroke();
+          if (cfg.hairStyle === 'hijab_pashmina') {
+            ctx.fillStyle = hairCol.hi; roundRectPath(ctx, -17, 16.5, 34, 8.5, 4.2); ctx.fill(); ctx.stroke();
+            roundRectPath(ctx, 8, 16, 7, 16, 3); ctx.fill(); ctx.stroke();
+          }
+        }
+      } else {
+        if (cfg.hairStyle === 'wolfcut') {
+          ctx.beginPath(); ctx.moveTo(-22, 3); ctx.lineTo(-24, -10); ctx.lineTo(-16, -21); ctx.lineTo(-4, -26); ctx.lineTo(8, -25); ctx.lineTo(20, -17); ctx.lineTo(23, -6); ctx.lineTo(22, 3);
+          ctx.lineTo(15, -4); ctx.lineTo(10, 1); ctx.lineTo(4, -7); ctx.lineTo(-2, 0); ctx.lineTo(-9, -7); ctx.lineTo(-15, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (cfg.hairStyle === 'comma') {
+          ctx.beginPath(); ctx.arc(0, -4, 22, Math.PI * 0.95, Math.PI * 2.05); ctx.lineTo(21, 2); ctx.quadraticCurveTo(14, -10, 5, -10);
+          ctx.quadraticCurveTo(10, -2, 2, 0); ctx.quadraticCurveTo(-2, -10, -9, -11); ctx.quadraticCurveTo(-17, -7, -21, 1); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (cfg.hairStyle === 'twoblock') {
+          ctx.beginPath(); ctx.moveTo(-20, -2); ctx.lineTo(-22, -15); ctx.lineTo(-11, -24); ctx.lineTo(2, -26); ctx.lineTo(15, -22); ctx.lineTo(22, -12); ctx.lineTo(20, -2);
+          ctx.lineTo(12, -8); ctx.lineTo(6, -3); ctx.lineTo(-1, -8); ctx.lineTo(-8, -3); ctx.lineTo(-14, -7); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (cfg.hairStyle === 'curtain') {
+          ctx.beginPath(); ctx.arc(0, -3.5, 22.2, Math.PI * 0.95, Math.PI * 2.05); ctx.lineTo(21, 6); ctx.quadraticCurveTo(13, -1, 1, -11); ctx.quadraticCurveTo(-13, -1, -21, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (cfg.hairStyle === 'hime') {
+          ctx.beginPath(); ctx.arc(0, -3.5, 22, Math.PI, Math.PI * 2); ctx.lineTo(22, 14); ctx.lineTo(16, 14); ctx.lineTo(15.5, -5.5); ctx.lineTo(-15.5, -5.5); ctx.lineTo(-16, 14); ctx.lineTo(-22, 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (cfg.hairStyle === 'curlyfluff') {
+          ctx.beginPath();
+          [-18, -11, -3, 5, 13, 19, -14, 0, 14].forEach((cx, i) => {
+            const cy = i < 6 ? (-12 - Math.sin((i / 5) * Math.PI) * 8) : -20;
+            ctx.moveTo(cx + 7.5, cy); ctx.arc(cx, cy, 7.5, 0, Math.PI * 2);
+          });
+          ctx.fill(); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(0, -3.5, 22, Math.PI * 0.96, Math.PI * 2.04); ctx.quadraticCurveTo(10, -8, 2, -4); ctx.quadraticCurveTo(-9, -9, -21, -2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        ctx.strokeStyle = hairCol.hi; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(0, -5, 15.5, Math.PI * 1.25, Math.PI * 1.48); ctx.stroke();
+      }
+
+      // Glasses
+      if (cfg.glasses === 'round_gold') {
+        ctx.strokeStyle = '#C89B3C'; ctx.lineWidth = 1.6; ctx.fillStyle = 'rgba(255,255,255,0.18)';
+        ctx.beginPath(); ctx.arc(-8, 2.2, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(8, 2.2, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-2, 2.2); ctx.lineTo(2, 2.2); ctx.stroke();
+      } else if (cfg.glasses === 'square_clear') {
+        ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 2.1; ctx.fillStyle = 'rgba(226,232,240,0.28)';
+        roundRectPath(ctx, -14.5, -2.8, 12, 9.5, 2.5); ctx.fill(); ctx.stroke();
+        roundRectPath(ctx, 2.5, -2.8, 12, 9.5, 2.5); ctx.fill(); ctx.stroke();
+      } else if (cfg.glasses === 'cat_eye') {
+        ctx.strokeStyle = '#881337'; ctx.lineWidth = 2; ctx.fillStyle = 'rgba(255,241,242,0.22)';
+        [-1, 1].forEach(dir => {
+          ctx.beginPath(); ctx.moveTo(dir * 2.5, 0); ctx.lineTo(dir * 15.5, -3.5); ctx.quadraticCurveTo(dir * 14, 7.5, dir * 7.5, 7); ctx.quadraticCurveTo(dir * 2.5, 6.5, dir * 2.5, 0); ctx.fill(); ctx.stroke();
+        });
+      } else if (cfg.glasses === 'y2k_shades') {
+        ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 1.9; ctx.fillStyle = 'rgba(245, 158, 11, 0.58)';
+        roundRectPath(ctx, -15, -2.2, 13, 8.2, 3.5); ctx.fill(); ctx.stroke();
+        roundRectPath(ctx, 2, -2.2, 13, 8.2, 3.5); ctx.fill(); ctx.stroke();
+      }
+
+      // Headgear
+      const hgY = hijab ? -2 : 0;
+      if (cfg.headgear === 'cap') {
+        ctx.fillStyle = outCol.main; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.arc(0, -11 + hgY, 21.5, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = outCol.accent; ctx.beginPath(); ctx.ellipse(7, -11 + hgY, 19, 5, 0.08, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (cfg.headgear === 'bucket') {
+        ctx.fillStyle = '#E6D7C3'; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.moveTo(-18, -11 + hgY); ctx.lineTo(-15, -26 + hgY); ctx.lineTo(15, -26 + hgY); ctx.lineTo(18, -11 + hgY); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, -11 + hgY, 26, 6.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (cfg.headgear === 'headphone') {
+        const r = hijab ? 24 : 22.5;
+        ctx.strokeStyle = '#334155'; ctx.lineWidth = 4.2; ctx.beginPath(); ctx.arc(0, -1 + hgY, r, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+        ctx.fillStyle = outCol.accent; ctx.strokeStyle = INK; ctx.lineWidth = 1.8;
+        roundRectPath(ctx, -r - 3.5, -5.5 + hgY, 7, 13.5, 3.2); ctx.fill(); ctx.stroke();
+        roundRectPath(ctx, r - 3.5, -5.5 + hgY, 7, 13.5, 3.2); ctx.fill(); ctx.stroke();
+      } else if (cfg.headgear === 'beret') {
+        ctx.save(); ctx.translate(2, -19 + hgY); ctx.rotate(0.12);
+        ctx.fillStyle = '#9E3E4B'; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.ellipse(0, 0, 21, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
+      } else if (cfg.headgear === 'bandana' && !hijab) {
+        ctx.save(); ctx.rotate(-0.08); drawBatikPattern(ctx, -22, -16, 44, 7.5);
+        ctx.strokeStyle = INK; ctx.lineWidth = 1.8; roundRectPath(ctx, -22, -16, 44, 7.5, 3); ctx.stroke(); ctx.restore();
+      } else if (cfg.headgear === 'beanie' && !hijab) {
+        ctx.fillStyle = '#C96F4B'; ctx.strokeStyle = INK; ctx.lineWidth = 1.9;
+        ctx.beginPath(); ctx.arc(0, -11, 21, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#A85636'; roundRectPath(ctx, -21.5, -14, 43, 6.5, 3); ctx.fill(); ctx.stroke();
+      } else if (cfg.headgear === 'hairclips' && !hijab) {
+        ctx.fillStyle = '#FACC15'; ctx.strokeStyle = INK; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(13, -12, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+
+      ctx.restore(); // end head
+      ctx.restore(); // end avatar
+    }
+
+    function renderMiniPreview(canvas, baseCfg, overrideKey, overrideVal, cropMode) {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = 56;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, size, size);
+
+      const tempCfg = { ...baseCfg, [overrideKey]: overrideVal };
+      syncAvatarConfig(tempCfg);
+      const yMap = { head: 74, face: 87, torso: 64, bottom: 50, shoes: 45 };
+      const sMap = { head: 0.78, face: 0.98, torso: 1.05, bottom: 1.25, shoes: 1.60 };
+      drawChibiAvatar(ctx, size / 2, yMap[cropMode] || 52, tempCfg, { scale: sMap[cropMode] || 0.62, showShadow: false });
+    }
+
+    let activeCustTab = 'hair';
+    function mountCustomizer(containerEl, getCfg, onChange) {
+      const cfg = getCfg();
+      const hijabActive = isHijabStyle(cfg.hairStyle);
+      const tabs = [
+        { id: 'hair', icon: '💇', label: 'Rambut' },
+        { id: 'face', icon: '😊', label: 'Wajah' },
+        { id: 'outfit', icon: '👕', label: 'Atasan' },
+        { id: 'bottom', icon: '👖', label: 'Bawah' },
+        { id: 'acc', icon: '🎒', label: 'Aksesori' }
+      ];
+
+      containerEl.innerHTML = `
+        <div class="flex items-center gap-1 mb-2.5 bg-white p-1 rounded-xl border border-[#E6DAC7] overflow-x-auto">
+          ${tabs.map(t => `
+            <button type="button" data-ctab="${t.id}" class="cust-tab flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 transition cursor-pointer shrink-0 ${
+              activeCustTab === t.id ? 'bg-indigo-600 text-white' : 'text-[#6E5D4D] hover:bg-[#FAF7F2]'
+            }"><span>${t.icon}</span><span>${t.label}</span></button>
+          `).join('')}
+        </div>
+        <div class="cust-body space-y-2.5"></div>
+      `;
+
+      containerEl.querySelectorAll('.cust-tab').forEach(btn => {
+        btn.addEventListener('click', () => { activeCustTab = btn.dataset.ctab; mountCustomizer(containerEl, getCfg, onChange); });
+      });
+
+      const body = containerEl.querySelector('.cust-body');
+      function addColorRow(title, list, key) {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = `<div class="text-[11px] font-bold text-[#7A6855] mb-1">${title}</div>`;
+        const row = document.createElement('div');
+        row.className = 'flex flex-wrap gap-1.5';
+        list.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `icon-card w-6 h-6 rounded-full border-2 transition cursor-pointer ${cfg[key] === item.id ? 'border-indigo-600 ring-2 ring-indigo-300 scale-110' : 'border-white shadow-sm'}`;
+          btn.style.backgroundColor = item.fill || item.main;
+          btn.innerHTML = `<span class="icon-tooltip">${item.label}</span>`;
+          btn.addEventListener('click', () => onChange(key, item.id));
+          row.appendChild(btn);
+        });
+        wrap.appendChild(row); body.appendChild(wrap);
+      }
+
+      function addVisualGrid(title, list, key, cropMode, checkHijabLock = false) {
+        const wrap = document.createElement('div');
+        wrap.innerHTML = `<div class="text-[11px] font-bold text-[#7A6855] mb-1">${title}</div>`;
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-4 sm:grid-cols-6 gap-1.5';
+        list.forEach(item => {
+          const locked = checkHijabLock && hijabActive && !item.hijabCompat;
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.disabled = locked;
+          btn.className = `icon-card relative aspect-square rounded-xl border-2 bg-white flex items-center justify-center p-0.5 transition ${
+            locked ? 'opacity-35 border-dashed border-slate-300 cursor-not-allowed'
+            : cfg[key] === item.id ? 'border-indigo-600 ring-2 ring-indigo-200 bg-indigo-50/40 cursor-pointer'
+            : 'border-[#E6DAC7] hover:border-indigo-300 cursor-pointer'
+          }`;
+          const c = document.createElement('canvas'); c.className = 'w-full h-full pointer-events-none';
+          btn.appendChild(c);
+          const tip = document.createElement('span'); tip.className = 'icon-tooltip'; tip.textContent = item.label;
+          btn.appendChild(tip);
+          renderMiniPreview(c, cfg, key, item.id, cropMode);
+          if (!locked) btn.addEventListener('click', () => onChange(key, item.id));
+          grid.appendChild(btn);
+        });
+        wrap.appendChild(grid); body.appendChild(wrap);
+      }
+
+      if (activeCustTab === 'hair') {
+        addVisualGrid('12 Gaya Rambut & Hijab', HAIR_STYLES, 'hairStyle', 'head');
+        addColorRow('Warna Rambut / Hijab', HAIR_COLORS, 'hairColor');
+      } else if (activeCustTab === 'face') {
+        addColorRow('Warna Kulit', SKIN_TONES, 'skin');
+        addColorRow('Warna Mata', EYE_COLORS, 'eyeColor');
+        addVisualGrid('Ekspresi', EXPRESSIONS, 'expression', 'face');
+        addVisualGrid('Kacamata', GLASSES, 'glasses', 'face');
+      } else if (activeCustTab === 'outfit') {
+        addVisualGrid('8 Gaya Atasan', OUTFITS, 'outfit', 'torso');
+        addColorRow('Palet Warna', OUTFIT_COLORS, 'outfitColor');
+      } else if (activeCustTab === 'bottom') {
+        addVisualGrid('6 Gaya Bawahan', BOTTOMS, 'bottom', 'bottom');
+        addVisualGrid('4 Gaya Sepatu', SHOES, 'shoes', 'shoes');
+      } else {
+        addVisualGrid('Hiasan Kepala', HEADGEARS, 'headgear', 'head', true);
+        addVisualGrid('Aksesori & Tas', BODY_ACCESSORIES, 'bodyAcc', 'torso');
+      }
+    }
+
+    /* =========================================================================
+     * BAGIAN 4: DEFINISI 4 RUANGAN KAMPUS MULTI-EKSPLORASI
+     * ========================================================================= */
+    const WORLD_W = 1200;
+    const WORLD_H = 740;
+    const CELL = 24;
+    const GRID_W = Math.floor(WORLD_W / CELL);
+    const GRID_H = Math.floor(WORLD_H / CELL);
+
+    const ROOMS = {
+      perpustakaan: {
+        id: 'perpustakaan',
+        icon: '📚',
+        name: 'Perpustakaan Utama',
+        desc: 'Ruang baca tenang dengan Meja Rumus, Rak Referensi, dan Papan Tuntas.',
+        theme: { floor: '#D5B895', wall: '#F4EDE2', carpet: '#E6ECF5', outdoor: false },
+        spawn: { x: 140, y: 615 },
+        portals: [
+          { x: 1120, y: 460, w: 64, h: 120, target: 'kafe', label: '☕ Ke Kafe Kampus →' },
+          { x: 560, y: 678, w: 150, h: 48, target: 'taman', label: '🌿 Ke Taman Kampus ↓' }
+        ],
+        obstacles: [
+          { x: 60, y: 175, w: 170, h: 48 },   // Rak Buku
+          { x: 140, y: 375, w: 195, h: 92 },  // Meja Rumus
+          { x: 650, y: 365, w: 220, h: 86 }   // Meja Baca Besar
+        ],
+        seats: [
+          { id: 'p_m1', x: 195, y: 368, standX: 195, standY: 332, facing: 1, type: 'chair' },
+          { id: 'p_m2', x: 280, y: 368, standX: 280, standY: 332, facing: -1, type: 'chair' },
+          { id: 'p_b1', x: 710, y: 358, standX: 710, standY: 325, facing: 1, type: 'chair' },
+          { id: 'p_b2', x: 810, y: 358, standX: 810, standY: 325, facing: -1, type: 'chair' },
+          { id: 'p_b3', x: 760, y: 472, standX: 760, standY: 505, facing: 1, type: 'chair' }
+        ],
+        zones: [
+          { x: 140, y: 375, w: 195, h: 92, label: '📝 Meja Rumus', action: 'meja_rumus' },
+          { x: 920, y: 34,  w: 210, h: 140, label: '💬 Forum & Papan Tuntas', action: 'papan_tuntas' }
+        ]
+      },
+      kafe: {
+        id: 'kafe',
+        icon: '☕',
+        name: 'Co-Working & Kafe Kampus',
+        desc: 'Area santai diskusi sebaya, sudut kopi, sofa, dan beanbag nyaman.',
+        theme: { floor: '#C9A47D', wall: '#EFE3D3', carpet: '#EFE7D8', outdoor: false },
+        spawn: { x: 130, y: 480 },
+        portals: [
+          { x: 18, y: 440, w: 64, h: 120, target: 'perpustakaan', label: '← 📚 Perpustakaan' },
+          { x: 1120, y: 440, w: 64, h: 120, target: 'lab', label: '💻 Ke Lab Riset →' }
+        ],
+        obstacles: [
+          { x: 700, y: 175, w: 185, h: 52 },  // Bar Kopi
+          { x: 460, y: 345, w: 240, h: 66 },  // Sofa Diskusi
+          { x: 495, y: 455, w: 170, h: 56 }   // Meja Kopi
+        ],
+        seats: [
+          { id: 'k_s1', x: 520, y: 396, standX: 520, standY: 430, facing: 1, type: 'sofa' },
+          { id: 'k_s2', x: 580, y: 396, standX: 580, standY: 430, facing: -1, type: 'sofa' },
+          { id: 'k_s3', x: 640, y: 396, standX: 640, standY: 430, facing: -1, type: 'sofa' },
+          { id: 'k_b1', x: 380, y: 485, standX: 350, standY: 515, facing: 1, type: 'bean' },
+          { id: 'k_b2', x: 775, y: 485, standX: 805, standY: 515, facing: -1, type: 'bean' }
+        ],
+        zones: [
+          { x: 460, y: 345, w: 240, h: 165, label: '🤝 Area Diskusi Rekan', action: 'area_rekan' },
+          { x: 700, y: 120, w: 185, h: 105, label: '☕ Seduh Kopi', action: 'coffee' }
+        ]
+      },
+      lab: {
+        id: 'lab',
+        icon: '💻',
+        name: 'Lab Komputer & Riset',
+        desc: 'Ruang olah data statistika, pemrograman, dan troubleshooting tugas akhir.',
+        theme: { floor: '#CBD5E1', wall: '#E2E8F0', carpet: '#DBEAFE', outdoor: false },
+        spawn: { x: 130, y: 480 },
+        portals: [
+          { x: 18, y: 440, w: 64, h: 120, target: 'kafe', label: '← ☕ Kafe Kampus' },
+          { x: 560, y: 678, w: 150, h: 48, target: 'taman', label: '🌿 Ke Taman Kampus ↓' }
+        ],
+        obstacles: [
+          { x: 220, y: 310, w: 260, h: 72 },  // Meja Komputer Baris 1
+          { x: 660, y: 310, w: 260, h: 72 },  // Meja Komputer Baris 2
+          { x: 420, y: 495, w: 320, h: 72 }   // Meja Kolaborasi Riset
+        ],
+        seats: [
+          { id: 'l_c1', x: 290, y: 400, standX: 290, standY: 432, facing: 1, type: 'chair' },
+          { id: 'l_c2', x: 410, y: 400, standX: 410, standY: 432, facing: -1, type: 'chair' },
+          { id: 'l_c3', x: 730, y: 400, standX: 730, standY: 432, facing: 1, type: 'chair' },
+          { id: 'l_c4', x: 850, y: 400, standX: 850, standY: 432, facing: -1, type: 'chair' },
+          { id: 'l_r1', x: 580, y: 585, standX: 580, standY: 618, facing: 1, type: 'chair' }
+        ],
+        zones: [
+          { x: 420, y: 495, w: 320, h: 72, label: '📝 Rumuskan Kendala Teknis', action: 'meja_rumus' },
+          { x: 430, y: 38,  w: 340, h: 130, label: '💬 Papan Riset & Forum', action: 'papan_tuntas' }
+        ]
+      },
+      taman: {
+        id: 'taman',
+        icon: '🌿',
+        name: 'Taman & Gazebo Kampus',
+        desc: 'Area terbuka hijau untuk bertukar pikiran santai & belajar bersama di gazebo.',
+        theme: { floor: '#86B878', wall: '#BAE6FD', carpet: '#D6C3A5', outdoor: true },
+        spawn: { x: 600, y: 270 },
+        portals: [
+          { x: 240, y: 198, w: 165, h: 48, target: 'perpustakaan', label: '↑ 📚 Ke Perpustakaan' },
+          { x: 790, y: 198, w: 165, h: 48, target: 'lab', label: '↑ 💻 Ke Lab Riset' }
+        ],
+        obstacles: [
+          { x: 470, y: 390, w: 260, h: 110 }, // Gazebo Tengah
+          { x: 140, y: 470, w: 130, h: 70 },  // Kolam / Batu Taman
+          { x: 930, y: 470, w: 130, h: 70 }   // Pohon Rindang
+        ],
+        seats: [
+          { id: 't_g1', x: 540, y: 382, standX: 540, standY: 348, facing: 1, type: 'bean' },
+          { id: 't_g2', x: 660, y: 382, standX: 660, standY: 348, facing: -1, type: 'bean' },
+          { id: 't_g3', x: 600, y: 518, standX: 600, standY: 552, facing: 1, type: 'bean' }
+        ],
+        zones: [
+          { x: 470, y: 390, w: 260, h: 110, label: '🤝 Gazebo Diskusi Sebaya', action: 'area_rekan' }
+        ]
+      }
+    };
+
+    /* =========================================================================
+     * BAGIAN 5: STATE APLIKASI (DIKELOLA IN-MEMORY + CLOUD FIRESTORE)
+     * ========================================================================= */
+    const appState = {
+      loggedIn: false,
+      currentRoom: 'perpustakaan',
+      timeOfDay: 'morning',
+      user: {
+        name: '',
+        nim: '',
+        major: '',
+        mood: 'Lagi nyusun tugas kuliah',
+        skills: ['Evaluasi & Desain Pembelajaran'],
+        stars: 0,
+        quotaUsed: 0,
+        quotaMax: 3,
+        avatar: createDefaultAvatar()
+      },
+      question: {
+        topic: '', helpType: '', customCourse: '', specific: '', tried: '', context: '', followUpFrom: null
+      },
+      students: {},     // Semua akun mahasiswa nyata dari Firestore (tanpa limit!)
+      threads: [],      // Semua thread pertanyaan + diskusi lanjutan bebas dari Firestore
+      trackerFilter: 'all' // 'all' | 'mine'
+    };
+
+    const player = {
+      x: 140, y: 615, facing: 1, path: [], speed: 185,
+      walkPhase: 0, isWalking: false, seatId: null, targetSeatId: null,
+      pendingAction: null, bubble: null, micOn: false, isSpeaking: false
+    };
+
+    const remotePlayers = {}; // Interpolasi posisi pemain mahasiswa lain di ruang
+    let particles = [];
+    const keysPressed = {};
+    let walkGrid = [];
+
+    function buildWalkGridForRoom(roomId) {
+      const room = ROOMS[roomId] || ROOMS.perpustakaan;
+      walkGrid = [];
+      for (let gy = 0; gy < GRID_H; gy++) {
+        walkGrid[gy] = [];
+        for (let gx = 0; gx < GRID_W; gx++) {
+          const wx = gx * CELL + CELL / 2;
+          const wy = gy * CELL + CELL / 2;
+          let blocked = (wy < 210 || wy > 708 || wx < 36 || wx > WORLD_W - 36);
+          if (!blocked) {
+            for (const ob of room.obstacles) {
+              if (wx >= ob.x - 12 && wx <= ob.x + ob.w + 12 && wy >= ob.y - 10 && wy <= ob.y + ob.h + 10) {
+                blocked = true; break;
+              }
+            }
+          }
+          walkGrid[gy][gx] = blocked ? 1 : 0;
+        }
+      }
+    }
+
+    function findNearestWalkable(gx, gy) {
+      gx = Math.max(0, Math.min(GRID_W - 1, gx));
+      gy = Math.max(0, Math.min(GRID_H - 1, gy));
+      if (walkGrid[gy]?.[gx] === 0) return { gx, gy };
+      for (let r = 1; r <= 7; r++) {
+        for (let dy = -r; dy <= r; dy++) {
+          for (let dx = -r; dx <= r; dx++) {
+            const nx = gx + dx, ny = gy + dy;
+            if (nx >= 0 && nx < GRID_W && ny >= 0 && ny < GRID_H && walkGrid[ny][nx] === 0) return { gx: nx, gy: ny };
+          }
+        }
+      }
+      return { gx: 10, gy: 15 };
+    }
+
+    function findPath(sx, sy, gxPos, gyPos) {
+      const s = findNearestWalkable(Math.floor(sx / CELL), Math.floor(sy / CELL));
+      const g = findNearestWalkable(Math.floor(gxPos / CELL), Math.floor(gyPos / CELL));
+      if (s.gx === g.gx && s.gy === g.gy) return [{ x: g.gx * CELL + CELL / 2, y: g.gy * CELL + CELL / 2 }];
+
+      const key = (x, y) => `${x},${y}`;
+      const open = [{ gx: s.gx, gy: s.gy, g: 0, f: Math.hypot(g.gx - s.gx, g.gy - s.gy) }];
+      const cameFrom = {};
+      const gScore = { [key(s.gx, s.gy)]: 0 };
+      const closed = new Set();
+      const dirs = [[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,1.41],[-1,1,1.41],[1,-1,1.41],[-1,-1,1.41]];
+
+      let guard = 0;
+      while (open.length > 0 && guard++ < 1100) {
+        open.sort((a, b) => a.f - b.f);
+        const curr = open.shift();
+        const cKey = key(curr.gx, curr.gy);
+        if (curr.gx === g.gx && curr.gy === g.gy) {
+          const path = [];
+          let k = cKey;
+          while (k && k !== key(s.gx, s.gy)) {
+            const [px, py] = k.split(',').map(Number);
+            path.unshift({ x: px * CELL + CELL / 2, y: py * CELL + CELL / 2 });
+            k = cameFrom[k];
+          }
+          return path;
+        }
+        closed.add(cKey);
+        for (const [dx, dy, cost] of dirs) {
+          const nx = curr.gx + dx, ny = curr.gy + dy;
+          if (nx < 0 || nx >= GRID_W || ny < 0 || ny >= GRID_H || walkGrid[ny][nx] === 1) continue;
+          if (dx !== 0 && dy !== 0 && (walkGrid[curr.gy][nx] === 1 || walkGrid[ny][curr.gx] === 1)) continue;
+          const nKey = key(nx, ny);
+          if (closed.has(nKey)) continue;
+          const tentG = curr.g + cost;
+          if (gScore[nKey] === undefined || tentG < gScore[nKey]) {
+            cameFrom[nKey] = cKey; gScore[nKey] = tentG;
+            const f = tentG + Math.hypot(g.gx - nx, g.gy - ny);
+            const ex = open.find(o => o.gx === nx && o.gy === ny);
+            if (ex) { ex.g = tentG; ex.f = f; } else open.push({ gx: nx, gy: ny, g: tentG, f });
+          }
+        }
+      }
+      return [];
+    }
+
+    /* =========================================================================
+     * BAGIAN 6: VOICE MIC INTERAKTIF (WEB AUDIO ANALYSER + OPTIONAL SPEECH BUBBLE)
+     * ========================================================================= */
+    const MicEngine = {
+      stream: null,
+      audioCtx: null,
+      analyser: null,
+      dataArray: null,
+      recognition: null,
+      active: false,
+
+      async toggle() {
+        if (this.active) {
+          this.stop();
+          return false;
+        }
+        try {
+          this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.audioCtx = new AC();
+          const src = this.audioCtx.createMediaStreamSource(this.stream);
+          this.analyser = this.audioCtx.createAnalyser();
+          this.analyser.fftSize = 256;
+          src.connect(this.analyser);
+          this.dataArray = new Uint8Array(this.analyser.frequencyBinCount);
+          this.active = true;
+          player.micOn = true;
+
+          // Optional Speech-to-Text agar ucapan bisa muncul sebagai balon teks interaktif
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (SR) {
+            try {
+              this.recognition = new SR();
+              this.recognition.lang = 'id-ID';
+              this.recognition.continuous = true;
+              this.recognition.interimResults = false;
+              this.recognition.onresult = (ev) => {
+                const res = ev.results[ev.results.length - 1];
+                const transcript = res?.[0]?.transcript?.trim();
+                if (transcript) {
+                  setBubble(player, `🎙️ "${transcript}"`, 4800);
+                  syncPresenceToCloud(true);
+                }
+              };
+              this.recognition.onerror = () => {};
+              this.recognition.start();
+            } catch (e) {}
+          }
+
+          syncPresenceToCloud(true);
+          showToast('🎙️ Mikrofon aktif! Bicaralah untuk berinteraksi di ruang ini.', 'success');
+          return true;
+        } catch (err) {
+          showToast('⚠️ Izin mikrofon tidak tersedia atau ditolak oleh browser.', 'warn');
+          return false;
+        }
+      },
+
+      stop() {
+        this.active = false;
+        player.micOn = false;
+        player.isSpeaking = false;
+        if (this.recognition) { try { this.recognition.stop(); } catch (e) {} this.recognition = null; }
+        if (this.stream) { this.stream.getTracks().forEach(t => t.stop()); this.stream = null; }
+        if (this.audioCtx) { try { this.audioCtx.close(); } catch (e) {} this.audioCtx = null; }
+        syncPresenceToCloud(true);
+        showToast('🎙️ Mikrofon dimatikan.', 'info');
+      },
+
+      sampleVolume() {
+        if (!this.active || !this.analyser || !this.dataArray) return 0;
+        this.analyser.getByteFrequencyData(this.dataArray);
+        let sum = 0;
+        for (let i = 0; i < this.dataArray.length; i++) sum += this.dataArray[i];
+        return sum / this.dataArray.length;
+      }
+    };
+
+    /* =========================================================================
+     * BAGIAN 7: AUDIO LO-FI RHODES & HUJAN HALUS
+     * ========================================================================= */
+    const AudioEngine = {
+      ctx: null, masterGain: null, lofiOn: false, rainOn: false, muted: false, volume: 0.4,
+      lofiTimer: null, chordIdx: 0, rainNode: null,
+
+      init() {
+        if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : this.volume;
+        this.masterGain.connect(this.ctx.destination);
+      },
+      setVolume(v) { this.volume = v; if (this.masterGain && !this.muted) this.masterGain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05); },
+      toggleMute() { this.muted = !this.muted; if (this.masterGain) this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.05); return this.muted; },
+      playSoftClick() {
+        try {
+          this.init(); if (!this.ctx || this.muted) return;
+          const now = this.ctx.currentTime, osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(340, now + 0.06);
+          g.gain.setValueAtTime(0.07, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(g); g.connect(this.masterGain); osc.start(now); osc.stop(now + 0.08);
+        } catch (e) {}
+      },
+      playChime() {
+        try {
+          this.init(); if (!this.ctx || this.muted) return;
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const now = this.ctx.currentTime + i * 0.08, osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+            osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.1, now + 0.02); g.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+            osc.connect(g); g.connect(this.masterGain); osc.start(now); osc.stop(now + 0.42);
+          });
+        } catch (e) {}
+      },
+      toggleLoFi() {
+        this.init(); this.lofiOn = !this.lofiOn;
+        if (this.lofiOn) {
+          const chords = [[174.61, 220, 261.63, 329.63], [164.81, 196, 246.94, 293.66], [146.83, 220, 261.63, 329.63], [130.81, 196, 246.94, 329.63]];
+          const play = () => {
+            if (!this.lofiOn || !this.ctx) return;
+            const now = this.ctx.currentTime, filter = this.ctx.createBiquadFilter();
+            filter.type = 'lowpass'; filter.frequency.value = 1100; filter.connect(this.masterGain);
+            chords[this.chordIdx++ % chords.length].forEach((f, idx) => {
+              const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+              osc.type = 'sine'; osc.frequency.value = f;
+              g.gain.setValueAtTime(0.0001, now + idx * 0.03);
+              g.gain.linearRampToValueAtTime(0.07, now + idx * 0.03 + 0.08);
+              g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.03 + 3.2);
+              osc.connect(g); g.connect(filter); osc.start(now + idx * 0.03); osc.stop(now + idx * 0.03 + 3.3);
+            });
+          };
+          play(); this.lofiTimer = setInterval(play, 3600);
+        } else { clearInterval(this.lofiTimer); }
+        return this.lofiOn;
+      },
+      toggleRain() {
+        this.init(); this.rainOn = !this.rainOn;
+        if (this.rainOn && this.ctx) {
+          const buf = this.ctx.createBuffer(1, this.ctx.sampleRate * 2, this.ctx.sampleRate), d = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; d[i] = (last + 0.02 * w) / 1.02; last = d[i]; d[i] *= 1.8; }
+          this.rainNode = this.ctx.createBufferSource(); this.rainNode.buffer = buf; this.rainNode.loop = true;
+          const flt = this.ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 850; flt.Q.value = 0.6;
+          const g = this.ctx.createGain(); g.gain.value = 0.14;
+          this.rainNode.connect(flt); flt.connect(g); g.connect(this.masterGain); this.rainNode.start();
+        } else if (this.rainNode) { try { this.rainNode.stop(); } catch (e) {} this.rainNode = null; }
+        return this.rainOn;
+      }
+    };
+
+    /* =========================================================================
+     * BAGIAN 8: SINKRONISASI CLOUD (AKUN, PRESENCE TANPA LIMIT, THREAD DISKUSI)
+     * ========================================================================= */
+    let lastPresenceSync = 0;
+
+    async function initCloudAndListeners() {
+      const pill = document.getElementById('cloud-status-pill');
+      try {
+        let firebaseConfig = null;
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          firebaseConfig = JSON.parse(__firebase_config);
+        } else if (PUBLIC_FIREBASE_CONFIG) {
+          firebaseConfig = PUBLIC_FIREBASE_CONFIG;
+        }
+        if (!firebaseConfig) {
+          pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Mode Web Mandiri Aktif (Siap digunakan)</span>`;
+          return;
+        }
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Auth FIRST before any Firestore query
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+        cloudReady = true;
+
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Akun Cloud Tersambung · Progres Otomatis Tersimpan</span>`;
+        document.getElementById('wardrobe-uid-text').textContent = currentUser.uid;
+        document.getElementById('concept-uid-text').textContent = currentUser.uid;
+
+        // Muat profil tersimpan milik akun ini (STRICT PATH: /artifacts/{appId}/users/{userId}/account/profile)
+        const profRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'account', 'profile');
+        const snap = await getDoc(profRef);
+        if (snap.exists()) {
+          const data = snap.data();
+          appState.user = { ...appState.user, ...data };
+          if (appState.user.avatar) syncAvatarConfig(appState.user.avatar);
+          if (data.lastRoom && ROOMS[data.lastRoom]) appState.currentRoom = data.lastRoom;
+          populateLoginFormFromState();
+          refreshAllCustomizers();
+          showToast(`✨ Akun ${appState.user.name || 'Mahasiswa'} berhasil dimuat dari cloud!`, 'success');
+        }
+
+        // Listener 1: Semua Mahasiswa / Pemain Nyata (Tanpa Limit, Tanpa Bot)
+        const studentsCol = collection(db, 'artifacts', appId, 'public', 'data', 'students');
+        onSnapshot(studentsCol, (snapshot) => {
+          const map = {};
+          snapshot.forEach(d => { map[d.id] = { uid: d.id, ...d.data() }; });
+          appState.students = map;
+          updateRemotePlayersFromStudents();
+          updateRosterUI();
+          if (!document.getElementById('modal-area-rekan').classList.contains('hidden')) renderPeersModal();
+          if (!document.getElementById('modal-campus-map').classList.contains('hidden')) renderCampusMap();
+        }, (err) => console.debug('students listener:', err));
+
+        // Listener 2: Semua Thread Pertanyaan & Diskusi Lanjutan Bebas
+        const threadsCol = collection(db, 'artifacts', appId, 'public', 'data', 'help_threads');
+        onSnapshot(threadsCol, (snapshot) => {
+          const list = [];
+          snapshot.forEach(d => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+          appState.threads = list;
+          document.getElementById('dock-tracker-badge').textContent = list.length;
+          if (!document.getElementById('modal-papan-tuntas').classList.contains('hidden')) renderTrackerModal();
+        }, (err) => console.debug('threads listener:', err));
+
+      } catch (e) {
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Mode Sesi Aktif</span>`;
+      }
+    }
+
+    async function saveAccountToCloud(showNotif = false) {
+      if (!db || !currentUser) {
+        if (showNotif) showToast('💾 Tersimpan pada sesi saat ini.', 'info');
+        return;
+      }
+      try {
+        const profRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'account', 'profile');
+        await setDoc(profRef, {
+          ...appState.user,
+          lastRoom: appState.currentRoom,
+          updatedAt: Date.now()
+        }, { merge: true });
+        await syncPresenceToCloud(true);
+        if (showNotif) showToast('💾 Akun & progres berhasil disimpan ke cloud!', 'success');
+      } catch (e) {}
+    }
+
+    async function syncPresenceToCloud(force = false) {
+      if (!db || !currentUser || !appState.loggedIn) return;
+      const now = Date.now();
+      if (!force && now - lastPresenceSync < 350) return;
+      lastPresenceSync = now;
+      try {
+        const stuRef = doc(db, 'artifacts', appId, 'public', 'data', 'students', currentUser.uid);
+        await setDoc(stuRef, {
+          name: appState.user.name,
+          nim: appState.user.nim,
+          major: appState.user.major,
+          mood: appState.user.mood,
+          skills: appState.user.skills,
+          stars: appState.user.stars,
+          quotaUsed: appState.user.quotaUsed || 0,
+          quotaMax: appState.user.quotaMax || 3,
+          avatar: appState.user.avatar,
+          roomId: appState.currentRoom,
+          x: Math.round(player.x),
+          y: Math.round(player.y),
+          facing: player.facing,
+          isWalking: player.isWalking,
+          seatId: player.seatId || null,
+          micOn: player.micOn,
+          isSpeaking: player.isSpeaking,
+          bubbleText: (player.bubble && performance.now() < player.bubble.until) ? player.bubble.text : '',
+          online: true,
+          lastActive: now
+        }, { merge: true });
+      } catch (e) {}
+    }
+
+    async function setOfflineInCloud() {
+      if (!db || !currentUser) return;
+      try {
+        const stuRef = doc(db, 'artifacts', appId, 'public', 'data', 'students', currentUser.uid);
+        await setDoc(stuRef, { online: false, micOn: false, isSpeaking: false, lastActive: Date.now() }, { merge: true });
+      } catch (e) {}
+    }
+
+    function updateRemotePlayersFromStudents() {
+      const myUid = currentUser?.uid;
+      const now = Date.now();
+      Object.values(appState.students).forEach(st => {
+        if (st.uid === myUid) return;
+        const isOnline = st.online && (now - (st.lastActive || 0) < 120000);
+        if (!isOnline) {
+          delete remotePlayers[st.uid];
+          return;
+        }
+        if (!remotePlayers[st.uid]) {
+          remotePlayers[st.uid] = {
+            ...st,
+            renderX: st.x || 300,
+            renderY: st.y || 450,
+            walkPhase: 0
+          };
+        } else {
+          Object.assign(remotePlayers[st.uid], st);
+        }
+      });
+    }
+
+    /* =========================================================================
+     * BAGIAN 9: UTILITAS & RENDERER RUANG KAMPUS 2.5D
+     * ========================================================================= */
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg, tone = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const div = document.createElement('div');
+      const palette = {
+        success: 'bg-emerald-700 text-white border-emerald-800',
+        info:    'bg-[#2B211B] text-[#FFFDF9] border-[#42332A]',
+        warn:    'bg-amber-600 text-white border-amber-700'
+      };
+      div.className = `pointer-events-auto px-3.5 py-2.5 rounded-2xl shadow-lg border text-xs font-semibold animate-pop ${palette[tone] || palette.info}`;
+      div.textContent = msg;
+      stack.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0'; div.style.transition = 'opacity 0.25s';
+        setTimeout(() => div.remove(), 260);
+      }, 3200);
+    }
+
+    function copyClipboard(text) {
+      try {
+        const ta = document.createElement('textarea'); ta.value = text;
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function setBubble(ent, text, durationMs = 4200) {
+      ent.bubble = { text, until: performance.now() + durationMs };
+    }
+
+    function spawnParticles(x, y, type, count = 10) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: x + (Math.random() - 0.5) * 24, y: y + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * (type === 'confetti' ? 140 : 28),
+          vy: type === 'confetti' ? -(70 + Math.random() * 100) : -(20 + Math.random() * 26),
+          life: 1, decay: type === 'confetti' ? 0.55 : 0.9, type,
+          color: ['#6366F1', '#10B981', '#F59E0B', '#EC4899', '#38BDF8'][i % 5]
+        });
+      }
+    }
+
+    function switchRoom(targetRoomId) {
+      if (!ROOMS[targetRoomId]) return;
+      appState.currentRoom = targetRoomId;
+      const room = ROOMS[targetRoomId];
+      buildWalkGridForRoom(targetRoomId);
+      player.x = room.spawn.x;
+      player.y = room.spawn.y;
+      player.path = [];
+      player.seatId = null;
+      player.targetSeatId = null;
+      player.pendingAction = null;
+
+      updateHUD();
+      updateRosterUI();
+      saveAccountToCloud(false);
+      AudioEngine.playSoftClick();
+      showToast(`🚪 Memasuki ${room.icon} ${room.name}`, 'info');
+    }
+
+    function drawRoomScene(ctx, timeSec, nowMs) {
+      const room = ROOMS[appState.currentRoom] || ROOMS.perpustakaan;
+      const tod = appState.timeOfDay;
+
+      // 1. Lantai / Rumput
+      if (room.theme.outdoor) {
+        ctx.fillStyle = tod === 'night' ? '#3B5E3C' : (tod === 'sunset' ? '#79995A' : '#8EC17E');
+        ctx.fillRect(0, 195, WORLD_W, WORLD_H - 195);
+        // Jalan setapak batu taman
+        ctx.fillStyle = '#D6C3A5';
+        roundRectPath(ctx, 260, 195, 130, 520, 20); ctx.fill();
+        roundRectPath(ctx, 810, 195, 130, 520, 20); ctx.fill();
+        roundRectPath(ctx, 260, 340, 680, 220, 32); ctx.fill();
+      } else {
+        ctx.fillStyle = tod === 'night' ? '#7A634C' : room.theme.floor;
+        ctx.fillRect(0, 195, WORLD_W, WORLD_H - 195);
+        ctx.strokeStyle = 'rgba(70, 45, 25, 0.1)'; ctx.lineWidth = 1;
+        for (let py = 200; py < WORLD_H; py += 28) {
+          ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(WORLD_W, py); ctx.stroke();
+        }
+        ctx.fillStyle = room.theme.carpet; ctx.strokeStyle = 'rgba(43,33,27,0.14)'; ctx.lineWidth = 2.5;
+        roundRectPath(ctx, 110, 315, 980, 265, 28); ctx.fill(); ctx.stroke();
+      }
+
+      // 2. Dinding Belakang / Langit Taman
+      if (room.theme.outdoor) {
+        const sky = ctx.createLinearGradient(0, 0, 0, 195);
+        if (tod === 'night') { sky.addColorStop(0, '#0F172A'); sky.addColorStop(1, '#1E293B'); }
+        else if (tod === 'sunset') { sky.addColorStop(0, '#7C3AED'); sky.addColorStop(0.5, '#EA580C'); sky.addColorStop(1, '#FDE68A'); }
+        else { sky.addColorStop(0, '#38BDF8'); sky.addColorStop(1, '#E0F2FE'); }
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, WORLD_W, 195);
+        // Siluet gedung kampus di kejauhan
+        ctx.fillStyle = tod === 'night' ? '#1E293B' : '#CBD5E1';
+        ctx.fillRect(60, 80, 140, 115); ctx.fillRect(460, 65, 260, 130); ctx.fillRect(980, 85, 160, 110);
+        // Pagar taman
+        ctx.fillStyle = '#5C402C'; ctx.fillRect(0, 175, WORLD_W, 20);
+      } else {
+        ctx.fillStyle = tod === 'night' ? '#4C433B' : room.theme.wall;
+        ctx.fillRect(0, 0, WORLD_W, 195);
+        ctx.fillStyle = tod === 'night' ? '#3B332C' : 'rgba(0,0,0,0.05)';
+        ctx.fillRect(0, 130, WORLD_W, 65);
+        // Jendela besar kampus
+        const skyGrad = ctx.createLinearGradient(0, 24, 0, 150);
+        if (tod === 'morning') { skyGrad.addColorStop(0, '#7CC4FA'); skyGrad.addColorStop(1, '#DFF2FF'); }
+        else if (tod === 'sunset') { skyGrad.addColorStop(0, '#6B4C7B'); skyGrad.addColorStop(0.5, '#E07A5F'); skyGrad.addColorStop(1, '#F2CC8F'); }
+        else { skyGrad.addColorStop(0, '#12182B'); skyGrad.addColorStop(1, '#263352'); }
+        ctx.fillStyle = skyGrad; roundRectPath(ctx, 325, 24, 285, 126, 10); ctx.fill();
+        ctx.strokeStyle = '#6B503B'; ctx.lineWidth = 6; roundRectPath(ctx, 325, 24, 285, 126, 10); ctx.stroke();
+      }
+
+      // 3. Portal Pindah Ruang (Glowing Interactive Portals)
+      room.portals.forEach(p => {
+        const pulse = (Math.sin(timeSec * 3) + 1) * 0.5;
+        ctx.fillStyle = `rgba(99, 102, 241, ${0.18 + pulse * 0.14})`;
+        ctx.strokeStyle = '#4F46E5'; ctx.lineWidth = 2.5;
+        roundRectPath(ctx, p.x, p.y, p.w, p.h, 14); ctx.fill(); ctx.stroke();
+        drawZonePill(ctx, p.x + p.w / 2, p.y + p.h / 2, p.label, '#4338CA');
+      });
+
+      // 4. True Y-Depth Sorting untuk Furnitur + Semua Pemain Nyata
+      const renderables = [];
+
+      // Render Furnitur Spesifik Tiap Ruang
+      if (room.id === 'perpustakaan') {
+        renderables.push({ sortY: 222, draw: () => drawBookshelf(ctx, 60, 82, 170, 138) });
+        renderables.push({ sortY: 160, draw: () => drawKanbanBoard(ctx, 920, 34, 210, 120, 'FORUM & PAPAN TUNTAS') });
+        renderables.push({ sortY: 465, draw: () => drawStudyDesk(ctx, 140, 375, 195, 92, true) });
+        renderables.push({ sortY: 450, draw: () => drawStudyDesk(ctx, 650, 365, 220, 86, false) });
+      } else if (room.id === 'kafe') {
+        renderables.push({ sortY: 225, draw: () => drawCoffeeBar(ctx, 700, 146, 185, 78) });
+        renderables.push({ sortY: 390, draw: () => drawSofa(ctx, 460, 340, 240, 68) });
+        renderables.push({ sortY: 510, draw: () => drawStudyDesk(ctx, 495, 455, 170, 56, false) });
+      } else if (room.id === 'lab') {
+        renderables.push({ sortY: 160, draw: () => drawKanbanBoard(ctx, 430, 38, 340, 120, 'PAPAN RISET & ANALISIS DATA') });
+        renderables.push({ sortY: 382, draw: () => drawLabDesk(ctx, 220, 310, 260, 72) });
+        renderables.push({ sortY: 382, draw: () => drawLabDesk(ctx, 660, 310, 260, 72) });
+        renderables.push({ sortY: 566, draw: () => drawStudyDesk(ctx, 420, 495, 320, 72, true) });
+      } else if (room.id === 'taman') {
+        renderables.push({ sortY: 500, draw: () => drawGazebo(ctx, 470, 390, 260, 110) });
+        renderables.push({ sortY: 540, draw: () => drawPond(ctx, 140, 470, 130, 70) });
+        renderables.push({ sortY: 540, draw: () => drawTree(ctx, 995, 520) });
+      }
+
+      // Kursi / Beanbag ruang
+      room.seats.forEach(s => {
+        if (s.type === 'sofa') return;
+        renderables.push({
+          sortY: s.y - 5,
+          draw: () => {
+            ctx.strokeStyle = INK; ctx.lineWidth = 2;
+            if (s.type === 'bean') {
+              ctx.fillStyle = '#D98A6C';
+              ctx.beginPath(); ctx.ellipse(s.x, s.y - 2, 26, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            } else {
+              ctx.fillStyle = '#6B523E'; roundRectPath(ctx, s.x - 18, s.y - 24, 36, 24, 8); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#C7A98B'; roundRectPath(ctx, s.x - 16, s.y - 12, 32, 14, 6); ctx.fill(); ctx.stroke();
+            }
+          }
+        });
+      });
+
+      // Karakter Pemain Utama
+      renderables.push({
+        sortY: player.y + (player.seatId ? 8 : 0),
+        draw: () => {
+          drawChibiAvatar(ctx, player.x, player.y, appState.user.avatar, {
+            scale: 0.92, facing: player.facing, isWalking: player.isWalking,
+            isSitting: !!player.seatId, walkPhase: player.walkPhase, time: timeSec,
+            isSpeaking: player.isSpeaking
+          });
+          const micTag = player.micOn ? (player.isSpeaking ? '🎙️ ' : '🎤 ') : '';
+          drawNameplate(ctx, player.x, player.y + 14, `${micTag}${appState.user.name} (Kamu)`, '#4F46E5');
+        }
+      });
+
+      // Semua Pemain Mahasiswa Lain di Ruangan yang Sama (TANPA LIMIT, TANPA BOT!)
+      Object.values(remotePlayers).forEach(rp => {
+        if (rp.roomId !== appState.currentRoom) return;
+        renderables.push({
+          sortY: rp.renderY + (rp.seatId ? 8 : 0),
+          draw: () => {
+            drawChibiAvatar(ctx, rp.renderX, rp.renderY, rp.avatar || createDefaultAvatar(), {
+              scale: 0.92, facing: rp.facing || 1, isWalking: !!rp.isWalking,
+              isSitting: !!rp.seatId, walkPhase: rp.walkPhase || 0, time: timeSec,
+              isSpeaking: !!rp.isSpeaking
+            });
+            const micTag = rp.micOn ? (rp.isSpeaking ? '🎙️ ' : '🎤 ') : '';
+            drawNameplate(ctx, rp.renderX, rp.renderY + 14, `${micTag}${rp.name || 'Mahasiswa'}`, '#059669');
+          }
+        });
+      });
+
+      renderables.sort((a, b) => a.sortY - b.sortY);
+      renderables.forEach(r => r.draw());
+
+      // Label Zona Interaktif
+      room.zones.forEach(z => drawZonePill(ctx, z.x + z.w / 2, z.y - 12, z.label, 'rgba(43, 33, 27, 0.82)'));
+
+      // Balon Obrolan (Pemain + Mahasiswa lain di ruang ini)
+      if (player.bubble && nowMs < player.bubble.until) {
+        drawSpeechBubble(ctx, player.x, player.y - 96, player.bubble.text);
+      }
+      Object.values(remotePlayers).forEach(rp => {
+        if (rp.roomId === appState.currentRoom && rp.bubbleText) {
+          drawSpeechBubble(ctx, rp.renderX, rp.renderY - 96, rp.bubbleText);
+        }
+      });
+
+      // Partikel
+      particles.forEach(p => {
+        ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+        if (p.type === 'confetti') { ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, 7, 5); }
+        else if (p.type === 'note') { ctx.fillStyle = '#6366F1'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('♪', p.x, p.y); }
+        else { ctx.fillStyle = '#FACC15'; ctx.font = '14px sans-serif'; ctx.fillText('✨', p.x, p.y); }
+        ctx.restore();
+      });
+
+      if (tod === 'sunset') { ctx.fillStyle = 'rgba(230, 120, 60, 0.08)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+      else if (tod === 'night') { ctx.fillStyle = 'rgba(15, 23, 42, 0.22)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
+    }
+
+    // Helper gambar furnitur
+    function drawBookshelf(ctx, x, y, w, h) {
+      ctx.fillStyle = '#7B563A'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      roundRectPath(ctx, x, y, w, h, 6); ctx.fill(); ctx.stroke();
+      [y + 22, y + 56, y + 90].forEach(sy => {
+        ctx.fillStyle = '#593C27'; ctx.fillRect(x + 8, sy, w - 16, 26);
+        const colors = ['#E07A5F', '#4F46E5', '#10B981', '#F2CC8F', '#3B82F6', '#EC4899'];
+        for (let b = 0; b < 10; b++) { ctx.fillStyle = colors[(b + sy) % colors.length]; ctx.fillRect(x + 12 + b * 14, sy + 4, 11, 22); }
+      });
+    }
+    function drawKanbanBoard(ctx, x, y, w, h, title) {
+      ctx.fillStyle = '#FFFDF9'; ctx.strokeStyle = '#7A5C43'; ctx.lineWidth = 5;
+      roundRectPath(ctx, x, y, w, h, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#10B981'; ctx.fillRect(x + 5, y + 5, w - 10, 22);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(title, x + w / 2, y + 20);
+      ['#FEF08A', '#BBF7D0', '#BFDBFE', '#FDE68A'].forEach((c, i) => {
+        ctx.fillStyle = c; ctx.fillRect(x + 18 + i * ((w - 40) / 4), y + 40, 34, 28);
+      });
+    }
+    function drawStudyDesk(ctx, x, y, w, h, withLaptop) {
+      ctx.fillStyle = '#593E2B'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      ctx.fillRect(x + 14, y + h - 35, 10, 35); ctx.fillRect(x + w - 24, y + h - 35, 10, 35);
+      ctx.fillStyle = '#A87C56'; roundRectPath(ctx, x, y, w, h - 24, 10); ctx.fill(); ctx.stroke();
+      if (withLaptop) {
+        ctx.fillStyle = '#334155'; roundRectPath(ctx, x + 28, y + 12, 44, 26, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#93C5FD'; ctx.fillRect(x + 33, y + 16, 34, 16);
+      }
+      ctx.fillStyle = '#FFFDF9'; roundRectPath(ctx, x + w - 68, y + 14, 38, 24, 3); ctx.fill(); ctx.stroke();
+    }
+    function drawLabDesk(ctx, x, y, w, h) {
+      ctx.fillStyle = '#475569'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      roundRectPath(ctx, x, y, w, h, 8); ctx.fill(); ctx.stroke();
+      [x + 40, x + w - 100].forEach(mx => {
+        ctx.fillStyle = '#1E293B'; roundRectPath(ctx, mx, y + 10, 60, 36, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#38BDF8'; ctx.fillRect(mx + 5, y + 15, 50, 24);
+      });
+    }
+    function drawCoffeeBar(ctx, x, y, w, h) {
+      ctx.fillStyle = '#8A6243'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      roundRectPath(ctx, x, y, w, h, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#334155'; roundRectPath(ctx, x + 22, y - 34, 48, 38, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FFFDF9'; roundRectPath(ctx, x + 105, y - 10, 15, 14, 3); ctx.fill(); ctx.stroke();
+    }
+    function drawSofa(ctx, x, y, w, h) {
+      ctx.fillStyle = '#5B6E8C'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      roundRectPath(ctx, x, y, w, 44, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#7287A8'; roundRectPath(ctx, x + 6, y + 32, w - 12, 36, 10); ctx.fill(); ctx.stroke();
+    }
+    function drawGazebo(ctx, x, y, w, h) {
+      ctx.fillStyle = '#C7A27C'; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
+      roundRectPath(ctx, x, y, w, h, 16); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#8A5A3B'; ctx.fillRect(x + 12, y - 40, 10, 50); ctx.fillRect(x + w - 22, y - 40, 10, 50);
+      ctx.fillStyle = '#9E4735';
+      ctx.beginPath(); ctx.moveTo(x - 16, y - 32); ctx.lineTo(x + w / 2, y - 82); ctx.lineTo(x + w + 16, y - 32); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    function drawPond(ctx, x, y, w, h) {
+      ctx.fillStyle = '#38BDF8'; ctx.strokeStyle = '#64748B'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    function drawTree(ctx, x, y) {
+      ctx.fillStyle = '#6B4423'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+      ctx.fillRect(x - 10, y - 50, 20, 55); ctx.strokeRect(x - 10, y - 50, 20, 55);
+      ctx.fillStyle = '#2E7D32';
+      ctx.beginPath(); ctx.arc(x, y - 75, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x - 28, y - 58, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x + 28, y - 58, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    function drawNameplate(ctx, x, y, text, dotColor) {
+      ctx.save(); ctx.font = '600 11px Inter, sans-serif';
+      const tw = ctx.measureText(text).width, pw = tw + 20;
+      ctx.fillStyle = 'rgba(255, 253, 249, 0.94)'; ctx.strokeStyle = 'rgba(43, 33, 27, 0.18)'; ctx.lineWidth = 1;
+      roundRectPath(ctx, x - pw / 2, y - 9, pw, 18, 9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = dotColor; ctx.beginPath(); ctx.arc(x - pw / 2 + 8, y, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2B211B'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(text, x - pw / 2 + 14, y + 0.5);
+      ctx.restore();
+    }
+    function drawZonePill(ctx, x, y, text, bg) {
+      ctx.save(); ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+      const tw = ctx.measureText(text).width, pw = tw + 18;
+      ctx.fillStyle = bg || 'rgba(43, 33, 27, 0.8)';
+      roundRectPath(ctx, x - pw / 2, y - 11, pw, 22, 11); ctx.fill();
+      ctx.fillStyle = '#FFFDF9'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, y + 0.5);
+      ctx.restore();
+    }
+    function drawSpeechBubble(ctx, x, y, text) {
+      ctx.save(); ctx.font = '600 11.5px Inter, sans-serif';
+      const clipped = text.length > 42 ? text.slice(0, 40) + '…' : text;
+      const pw = Math.min(240, ctx.measureText(clipped).width + 20);
+      ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#2B211B'; ctx.lineWidth = 1.6;
+      roundRectPath(ctx, x - pw / 2, y - 24, pw, 26, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#2B211B'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(clipped, x, y - 11);
+      ctx.restore();
+    }
+
+    /* =========================================================================
+     * BAGIAN 10: INTERAKSI CANVAS, PERGERAKAN & UPDATE SIMULASI
+     * ========================================================================= */
+    let canvasScale = 1;
+
+    function walkPlayerTo(tx, ty, onArrive = null, seat = null) {
+      player.seatId = null;
+      player.targetSeatId = seat ? seat.id : null;
+      player.pendingAction = onArrive;
+      player.path = findPath(player.x, player.y, tx, ty);
+      if (player.path.length === 0 && onArrive) { onArrive(); player.pendingAction = null; }
+    }
+
+    function handleCanvasClick(clientX, clientY) {
+      const canvas = document.getElementById('lounge-canvas');
+      const rect = canvas.getBoundingClientRect();
+      const wx = (clientX - rect.left) / canvasScale;
+      const wy = (clientY - rect.top) / canvasScale;
+      const room = ROOMS[appState.currentRoom];
+
+      AudioEngine.playSoftClick();
+
+      // 1. Cek klik Portal Pindah Ruangan
+      for (const p of room.portals) {
+        if (wx >= p.x && wx <= p.x + p.w && wy >= p.y && wy <= p.y + p.h) {
+          walkPlayerTo(p.x + p.w / 2, Math.min(690, Math.max(220, p.y + p.h / 2)), () => switchRoom(p.target));
+          return;
+        }
+      }
+
+      // 2. Cek klik Mahasiswa Nyata lain di ruang ini
+      for (const rp of Object.values(remotePlayers)) {
+        if (rp.roomId === appState.currentRoom && Math.hypot(wx - rp.renderX, wy - (rp.renderY - 36)) < 36) {
+          walkPlayerTo(rp.renderX, rp.renderY + 32, () => {
+            openModal('modal-area-rekan');
+            renderPeersModal(rp.uid);
+          });
+          return;
+        }
+      }
+
+      // 3. Cek klik Zona Interaktif Ruangan
+      for (const z of room.zones) {
+        if (wx >= z.x && wx <= z.x + z.w && wy >= z.y - 24 && wy <= z.y + z.h) {
+          const tx = z.x + z.w / 2, ty = Math.min(680, z.y + z.h + 26);
+          walkPlayerTo(tx, ty, () => {
+            if (z.action === 'meja_rumus') { openModal('modal-meja-rumus'); renderMejaRumus(); }
+            else if (z.action === 'area_rekan') { openModal('modal-area-rekan'); renderPeersModal(); }
+            else if (z.action === 'papan_tuntas') { openModal('modal-papan-tuntas'); renderTrackerModal(); }
+            else if (z.action === 'coffee') {
+              setBubble(player, '☕ Kopi hangat buat fokus kuliah!', 3500);
+              spawnParticles(player.x, player.y - 50, 'sparkle', 8);
+              syncPresenceToCloud(true);
+            }
+          });
+          return;
+        }
+      }
+
+      // 4. Cek klik Kursi / Sofa / Beanbag
+      for (const s of room.seats) {
+        if (Math.hypot(wx - s.x, wy - s.y) < 30) {
+          walkPlayerTo(s.standX, s.standY, null, s);
+          return;
+        }
+      }
+
+      // 5. Jalan ke koordinat lantai
+      walkPlayerTo(wx, wy);
+    }
+
+    function updateSimulation(dt) {
+      const room = ROOMS[appState.currentRoom];
+      let moved = false;
+
+      // Keyboard WASD / Panah
+      let kx = 0, ky = 0;
+      if (keysPressed['ArrowLeft'] || keysPressed['KeyA']) kx -= 1;
+      if (keysPressed['ArrowRight'] || keysPressed['KeyD']) kx += 1;
+      if (keysPressed['ArrowUp'] || keysPressed['KeyW']) ky -= 1;
+      if (keysPressed['ArrowDown'] || keysPressed['KeyS']) ky += 1;
+
+      if (kx !== 0 || ky !== 0) {
+        player.seatId = null; player.targetSeatId = null; player.path = []; player.pendingAction = null;
+        const mag = Math.hypot(kx, ky);
+        const nx = player.x + (kx / mag) * player.speed * dt;
+        const ny = player.y + (ky / mag) * player.speed * dt;
+        const gx = Math.floor(nx / CELL), gy = Math.floor(ny / CELL);
+        if (gx >= 0 && gx < GRID_W && gy >= 0 && gy < GRID_H && walkGrid[gy]?.[gx] === 0) {
+          player.x = nx; player.y = ny; moved = true;
+        }
+        if (kx !== 0) player.facing = kx > 0 ? 1 : -1;
+        player.walkPhase += dt * 11.5; player.isWalking = true;
+      } else if (player.path.length > 0) {
+        const target = player.path[0];
+        const dx = target.x - player.x, dy = target.y - player.y, dist = Math.hypot(dx, dy);
+        if (dist < 4) { player.x = target.x; player.y = target.y; player.path.shift(); }
+        else {
+          const step = Math.min(dist, player.speed * dt);
+          player.x += (dx / dist) * step; player.y += (dy / dist) * step;
+          if (Math.abs(dx) > 0.5) player.facing = dx >= 0 ? 1 : -1;
+          player.walkPhase += dt * 11; player.isWalking = true; moved = true;
+        }
+      } else {
+        player.isWalking = false;
+        if (player.targetSeatId) {
+          const s = room.seats.find(st => st.id === player.targetSeatId);
+          if (s) { player.seatId = s.id; player.x = s.x; player.y = s.y; player.facing = s.facing; syncPresenceToCloud(true); }
+          player.targetSeatId = null;
+        }
+        if (player.pendingAction) { const act = player.pendingAction; player.pendingAction = null; act(); }
+      }
+
+      // Cek deteksi suara Mic real-time
+      if (MicEngine.active) {
+        const vol = MicEngine.sampleVolume();
+        const speakingNow = vol > 14;
+        if (speakingNow !== player.isSpeaking) {
+          player.isSpeaking = speakingNow;
+          document.getElementById('hud-mic-meter').classList.toggle('hidden', !speakingNow);
+          syncPresenceToCloud(true);
+        }
+      }
+
+      if (moved) syncPresenceToCloud(false);
+
+      // Interpolasi halus posisi mahasiswa lain di ruangan
+      Object.values(remotePlayers).forEach(rp => {
+        const dx = (rp.x || 300) - rp.renderX, dy = (rp.y || 450) - rp.renderY;
+        if (Math.hypot(dx, dy) > 1.5) {
+          rp.renderX += dx * Math.min(1, dt * 8);
+          rp.renderY += dy * Math.min(1, dt * 8);
+          rp.walkPhase = (rp.walkPhase || 0) + dt * 10;
+        }
+      });
+
+      // Partikel
+      if (AudioEngine.lofiOn && Math.random() < dt * 1.2) spawnParticles(600, 180, 'note', 1);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.type === 'confetti') p.vy += 180 * dt;
+        p.life -= p.decay * dt;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+    }
+
+    /* =========================================================================
+     * BAGIAN 11: 3 MODUL ACADEMIC HELP-SEEKING (PERKULIAHAN + TANYA LANJUTAN BEBAS)
+     * ========================================================================= */
+    function computeClarityScore() {
+      const q = appState.question;
+      let s = 0;
+      if (q.topic) s += 20;
+      if (q.helpType) s += 20;
+      if (q.specific.trim().length >= 30) s += 25; else if (q.specific.trim().length >= 10) s += 14;
+      if (q.tried.trim().length >= 25) s += 25; else if (q.tried.trim().length >= 10) s += 14;
+      if (q.customCourse.trim().length >= 3 || q.context.trim().length >= 3) s += 10;
+      return Math.min(100, s);
+    }
+
+    function buildStructuredQuestionText() {
+      const q = appState.question;
+      const lines = [];
+      if (q.topic || q.helpType) lines.push(`Bidang: ${q.topic || '-'} | Bantuan: ${q.helpType || '-'}`);
+      if (q.customCourse.trim()) lines.push(`Mata Kuliah / Kasus: ${q.customCourse.trim()}`);
+      if (q.specific.trim()) lines.push(`Pertanyaan Spesifik:\n${q.specific.trim()}`);
+      if (q.tried.trim()) lines.push(`Upaya yang Sudah Dicoba:\n${q.tried.trim()}`);
+      if (q.context.trim()) lines.push(`Catatan Tambahan:\n${q.context.trim()}`);
+      return lines.join('\n\n');
+    }
+
+    function renderMejaRumus() {
+      const q = appState.question;
+      document.getElementById('q-topic').value = q.topic;
+      document.getElementById('q-helptype').value = q.helpType;
+      document.getElementById('q-custom-course').value = q.customCourse;
+      document.getElementById('q-specific').value = q.specific;
+      document.getElementById('q-tried').value = q.tried;
+      document.getElementById('q-context').value = q.context;
+      document.getElementById('qfp-followup-notice').classList.toggle('hidden', !q.followUpFrom);
+
+      const score = computeClarityScore();
+      const bar = document.getElementById('q-clarity-bar');
+      const val = document.getElementById('q-clarity-val');
+      val.textContent = `${score}%`;
+      bar.style.width = `${score}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${score >= 80 ? 'bg-emerald-500' : score >= 50 ? 'bg-indigo-600' : 'bg-amber-500'}`;
+
+      document.getElementById('q-preview-before').textContent = `"Aku bingung sama ${q.topic || 'tugas kuliah ini'}, ada yang bisa bantu nggak?"`;
+      document.getElementById('q-preview-after').textContent = buildStructuredQuestionText() || 'Mulai isi form di sebelah kiri untuk merangkai pertanyaanmu.';
+    }
+
+    async function publishQuestionThread() {
+      const q = appState.question;
+      if (!q.topic || !q.specific.trim()) {
+        showToast('Pilih bidang perkuliahan dan tuliskan pertanyaanmu terlebih dahulu.', 'warn');
+        return;
+      }
+      const newThread = {
+        authorUid: currentUser?.uid || 'local',
+        authorName: appState.user.name,
+        authorMajor: appState.user.major,
+        topic: q.topic,
+        helpType: q.helpType || 'Diskusi Bebas & Bertukar Pengalaman',
+        customCourse: q.customCourse.trim(),
+        specific: q.specific.trim(),
+        tried: q.tried.trim(),
+        context: q.context.trim(),
+        clarityScore: computeClarityScore(),
+        status: 'Terbuka (Butuh Bantuan)',
+        actionTaken: '',
+        fitRating: '',
+        replies: [],
+        createdAtMs: Date.now()
+      };
+
+      if (db && currentUser) {
+        try {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'help_threads'), newThread);
+        } catch (e) {}
+      } else {
+        appState.threads.unshift({ id: 'local-' + Date.now(), ...newThread });
+      }
+
+      setBubble(player, `💡 Baru tanya soal ${q.topic}!`, 4500);
+      syncPresenceToCloud(true);
+      openModal('modal-area-rekan');
+      renderPeersModal();
+      AudioEngine.playChime();
+      showToast('🚀 Pertanyaan dipublikasikan ke Forum Kampus! Cek rekan yang cocok.', 'success');
+    }
+
+    function computeRealPeerMatch(student) {
+      const q = appState.question;
+      let score = 50;
+      const reasons = [];
+      const skills = Array.isArray(student.skills) ? student.skills : [];
+      if (q.topic && skills.includes(q.topic)) {
+        score += 38;
+        reasons.push(`Keahlian cocok: ${q.topic}`);
+      } else if (skills.length > 0) {
+        score += 12;
+        reasons.push(`Bidang: ${skills[0]}`);
+      }
+      if (student.online && (Date.now() - (student.lastActive || 0) < 120000)) {
+        score += 10;
+        reasons.push(`Sedang online di ${ROOMS[student.roomId]?.name || 'Kampus'}`);
+      }
+      return { score: Math.min(99, score), reasons };
+    }
+
+    function renderPeersModal(highlightUid = null) {
+      const box = document.getElementById('peer-active-q-box');
+      const structured = buildStructuredQuestionText();
+      box.innerHTML = structured
+        ? `<div class="flex items-center justify-between mb-1"><strong class="text-indigo-700">Pertanyaan Aktifmu</strong><span class="font-bold text-emerald-700">Kejelasan: ${computeClarityScore()}%</span></div><div class="whitespace-pre-line text-[#4A3C31]">${escapeHtml(structured)}</div>`
+        : `<div class="flex flex-wrap items-center justify-between gap-2"><span>Rumuskan pertanyaanmu dulu agar skor kecocokan mahasiswa sebaya makin akurat.</span><button id="btn-jump-rumus" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold text-xs cursor-pointer">Rumuskan Pertanyaan</button></div>`;
+      document.getElementById('btn-jump-rumus')?.addEventListener('click', () => { openModal('modal-meja-rumus'); renderMejaRumus(); });
+
+      const myUid = currentUser?.uid;
+      const peers = Object.values(appState.students)
+        .filter(s => s.uid !== myUid && s.name)
+        .map(s => ({ student: s, match: computeRealPeerMatch(s) }))
+        .sort((a, b) => {
+          if (a.student.uid === highlightUid) return -1;
+          if (b.student.uid === highlightUid) return 1;
+          return b.match.score - a.match.score;
+        });
+
+      const grid = document.getElementById('peer-cards-grid');
+      grid.innerHTML = '';
+
+      if (peers.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 p-6 rounded-2xl bg-[#FAF7F2] border border-dashed border-[#D5C7B2] text-center space-y-2">
+            <div class="text-2xl">🎓</div>
+            <div class="font-display font-bold text-sm text-[#2B211B]">Belum ada mahasiswa lain yang terdaftar di sesi ini</div>
+            <p class="text-xs text-[#6E5D4D] max-w-md mx-auto">Sesuai konsep tanpa bot, daftar ini hanya menampilkan akun mahasiswa nyata. Kamu sudah bisa mempublikasikan pertanyaan di <strong>Forum &amp; Papan Tuntas</strong> atau buka aplikasi ini di tab/perangkat lain untuk menguji kolaborasi antar-mahasiswa secara langsung!</p>
+            <button id="btn-go-forum-empty" type="button" class="mt-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Buka Forum &amp; Papan Tuntas →</button>
+          </div>
+        `;
+        document.getElementById('btn-go-forum-empty')?.addEventListener('click', () => { openModal('modal-papan-tuntas'); renderTrackerModal(); });
+        return;
+      }
+
+      peers.forEach(({ student, match }) => {
+        const used = student.quotaUsed || 0;
+        const max = student.quotaMax || 3;
+        const isFull = used >= max;
+        const isOnline = student.online && (Date.now() - (student.lastActive || 0) < 120000);
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border p-4 flex flex-col justify-between ${student.uid === highlightUid ? 'border-indigo-400 bg-indigo-50/30 ring-2 ring-indigo-100' : 'border-[#E5DAC8] bg-white'}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <canvas class="peer-thumb w-12 h-12 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC8] shrink-0"></canvas>
+                <div>
+                  <div class="font-display font-bold text-sm text-[#2B211B] flex items-center gap-1.5">
+                    <span>${escapeHtml(student.name)}</span>
+                    <span class="w-2 h-2 rounded-full ${isOnline ? 'bg-emerald-500' : 'bg-slate-300'}"></span>
+                  </div>
+                  <div class="text-[11px] text-[#7A6855]">${escapeHtml(student.major || 'Mahasiswa')} ${student.nim ? '· ' + escapeHtml(student.nim) : ''}</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-extrabold text-base text-indigo-600">${match.score}%</div>
+                <div class="text-[10px] font-semibold text-slate-400">Relevan</div>
+              </div>
+            </div>
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${(student.skills || []).map(sk => `<span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-semibold border border-indigo-100">${escapeHtml(sk)}</span>`).join('')}
+            </div>
+            <div class="mt-2 text-[11px] text-[#6E5D4D]">${match.reasons.map(r => `✓ ${escapeHtml(r)}`).join(' · ')}</div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${isFull ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+              ${isFull ? `💤 Kuota Penuh (${used}/${max})` : `🟢 Kuota ${used}/${max}`}
+            </span>
+            <div class="flex items-center gap-1.5">
+              ${isOnline && student.roomId && student.roomId !== appState.currentRoom ? `<button type="button" class="btn-visit-room px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold cursor-pointer">Samperin</button>` : ''}
+              <button type="button" ${isFull ? 'disabled' : ''} class="btn-open-forum-peer px-3 py-1.5 rounded-xl text-xs font-bold ${isFull ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer'}">
+                Diskusi di Forum
+              </button>
+            </div>
+          </div>
+        `;
+
+        renderMiniPreview(card.querySelector('.peer-thumb'), student.avatar || createDefaultAvatar(), 'expression', 'friendly', 'head');
+        card.querySelector('.btn-visit-room')?.addEventListener('click', () => { closeAllModals(); switchRoom(student.roomId); });
+        if (!isFull) {
+          card.querySelector('.btn-open-forum-peer').addEventListener('click', () => {
+            openModal('modal-papan-tuntas');
+            renderTrackerModal();
+            showToast(`💬 Kamu bisa menandai @${student.name} di balasan Forum Diskusi!`, 'info');
+          });
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function renderTrackerModal() {
+      const myUid = currentUser?.uid || 'local';
+      const allThreads = appState.threads;
+      const filtered = appState.trackerFilter === 'mine' ? allThreads.filter(t => t.authorUid === myUid) : allThreads;
+
+      const resolved = allThreads.filter(c => c.status === 'Tuntas').length;
+      const rate = allThreads.length ? Math.round((resolved / allThreads.length) * 100) : 0;
+      const scoreMap = { 'Sangat Sesuai': 100, 'Cukup Membantu': 70, 'Kurang Tepat': 30 };
+      const rated = allThreads.filter(c => scoreMap[c.fitRating] !== undefined);
+      const avgFit = rated.length ? Math.round(rated.reduce((s, c) => s + scoreMap[c.fitRating], 0) / rated.length) : null;
+
+      document.getElementById('tr-stat-total').textContent = allThreads.length;
+      document.getElementById('tr-stat-rate').textContent = `${rate}%`;
+      document.getElementById('tr-stat-fit').textContent = avgFit !== null ? `${avgFit}%` : '—';
+
+      const wrap = document.getElementById('tracker-cards-list');
+      if (filtered.length === 0) {
+        wrap.innerHTML = `
+          <div class="p-8 rounded-2xl bg-[#FAF7F2] border border-dashed border-[#D5C7B2] text-center space-y-2">
+            <div class="text-2xl">📝</div>
+            <div class="font-display font-bold text-sm text-[#2B211B]">Belum ada diskusi perkuliahan di daftar ini</div>
+            <p class="text-xs text-[#6E5D4D]">Mulai rumuskan pertanyaan kuliahmu di Meja Rumus. Setelah dipublikasikan, kamu dan teman sebaya bisa melakukan tanya-jawab lanjutan secara bebas di sini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map(item => {
+        const isAuthor = item.authorUid === myUid;
+        const replies = Array.isArray(item.replies) ? item.replies : [];
+        const badge = item.status === 'Tuntas'
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : 'bg-sky-100 text-sky-800 border-sky-200';
+
+        return `
+          <div class="rounded-2xl border border-[#E5DAC8] bg-white p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badge}">${escapeHtml(item.status)}</span>
+                <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(item.topic)}</span>
+                ${item.customCourse ? `<span class="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[11px] font-semibold">${escapeHtml(item.customCourse)}</span>` : ''}
+              </div>
+              <span class="text-[11px] text-[#7A6855]">Oleh <strong>${escapeHtml(item.authorName)}</strong> (${escapeHtml(item.authorMajor || 'Mahasiswa')})</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#ECE2D2]">
+                <div class="text-[10px] font-bold uppercase text-[#7A6855] mb-1">Pertanyaan Spesifik</div>
+                <p class="text-[#2B211B] whitespace-pre-line leading-relaxed">${escapeHtml(item.specific)}</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[10px] font-bold uppercase text-slate-500 mb-1">Upaya yang Sudah Dicoba</div>
+                <p class="text-[#2B211B] whitespace-pre-line leading-relaxed">${escapeHtml(item.tried || '—')}</p>
+              </div>
+            </div>
+
+            <!-- THREAD TANYA-JAWAB LANJUTAN BEBAS (TIDAK MENTOK DI TEMPLATE!) -->
+            <div class="bg-[#FAF7F2] rounded-xl border border-[#ECE2D2] p-3 space-y-2.5">
+              <div class="text-[11px] font-bold text-[#2B211B] flex items-center justify-between">
+                <span>💬 Diskusi &amp; Pertanyaan Lanjutan (${replies.length})</span>
+                <span class="text-[10px] font-normal text-[#7A6855]">Bebas bertanya lanjutan atau memberi solusi</span>
+              </div>
+              <div class="space-y-2 max-h-52 overflow-y-auto soft-scroll">
+                ${replies.length === 0
+                  ? `<div class="text-[11px] text-[#7A6855] italic">Belum ada balasan. Jadilah mahasiswa pertama yang membantu atau tambahkan detail lanjutan!</div>`
+                  : replies.map(r => `
+                    <div class="p-2.5 rounded-xl ${r.authorUid === item.authorUid ? 'bg-indigo-50/80 border border-indigo-100' : 'bg-white border border-[#E5DAC8]'} text-xs">
+                      <div class="flex items-center justify-between text-[10px] mb-1">
+                        <strong class="${r.authorUid === item.authorUid ? 'text-indigo-700' : 'text-emerald-700'}">${escapeHtml(r.authorName)} ${r.authorUid === item.authorUid ? '(Penanya)' : '(Rekan Sebaya)'}</strong>
+                        <span class="text-slate-400">${new Date(r.at || Date.now()).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>
+                      </div>
+                      <p class="text-[#2B211B] whitespace-pre-line leading-relaxed">${escapeHtml(r.text)}</p>
+                    </div>
+                  `).join('')}
+              </div>
+              <form class="thread-reply-form flex items-center gap-2 pt-1" data-tid="${item.id}">
+                <input type="text" required maxlength="400" placeholder="${isAuthor ? 'Tulis pertanyaan lanjutan bebas di sini...' : 'Tulis bantuan, contoh pengerjaan, atau masukanmu...'}" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shrink-0">Kirim</button>
+              </form>
+            </div>
+
+            ${isAuthor ? `
+              <div class="space-y-2.5 pt-2 border-t border-slate-100">
+                <div>
+                  <label class="block text-[11px] font-bold text-[#7A6855] mb-1">Catatan Penerapan Solusi pada Tugas Kuliah</label>
+                  <textarea data-tid="${item.id}" rows="2" placeholder="Catat hasil setelah kamu menerapkan masukan teman sebaya..." class="tr-action-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">${escapeHtml(item.actionTaken || '')}</textarea>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold text-[#5C4B3B]">Kecocokan:</span>
+                    ${['Sangat Sesuai', 'Cukup Membantu', 'Kurang Tepat'].map(r => `
+                      <button type="button" data-tid="${item.id}" data-rate="${r}" class="btn-tr-rate px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                        item.fitRating === r ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'
+                      }">${r}</button>
+                    `).join('')}
+                  </div>
+                  <button type="button" data-tid="${item.id}" class="btn-tr-resolve px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${
+                    item.status === 'Tuntas' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  }">${item.status === 'Tuntas' ? '✓ Sudah Tuntas' : 'Tandai Tuntas (+25 ⭐)'}</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Bind form balasan / tanya lanjutan bebas
+      wrap.querySelectorAll('.thread-reply-form').forEach(form => {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const tid = form.dataset.tid;
+          const inp = form.querySelector('input');
+          const txt = inp.value.trim();
+          if (!txt) return;
+          const item = appState.threads.find(t => t.id === tid);
+          if (!item) return;
+
+          const newReply = {
+            authorUid: currentUser?.uid || 'local',
+            authorName: appState.user.name,
+            text: txt,
+            at: Date.now()
+          };
+          const updatedReplies = [...(item.replies || []), newReply];
+          inp.value = '';
+
+          if (db && currentUser) {
+            try {
+              await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'help_threads', tid), { replies: updatedReplies });
+            } catch (err) {}
+          } else {
+            item.replies = updatedReplies;
+            renderTrackerModal();
+          }
+
+          if (item.authorUid !== (currentUser?.uid || 'local')) {
+            appState.user.stars += 10;
+            appState.user.quotaUsed = Math.min(3, (appState.user.quotaUsed || 0) + 1);
+            saveAccountToCloud(false);
+            updateHUD();
+            showToast('🤝 Terima kasih telah membantu rekan sebaya! (+10 ⭐)', 'success');
+          } else {
+            showToast('💬 Pertanyaan lanjutan ditambahkan ke diskusi.', 'info');
+          }
+        });
+      });
+
+      // Bind catatan penerapan
+      wrap.querySelectorAll('.tr-action-input').forEach(el => {
+        el.addEventListener('change', async (e) => {
+          const tid = e.target.dataset.tid;
+          const item = appState.threads.find(t => t.id === tid);
+          if (!item) return;
+          item.actionTaken = e.target.value;
+          if (db && currentUser) {
+            try { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'help_threads', tid), { actionTaken: item.actionTaken }); } catch (err) {}
+          }
+        });
+      });
+
+      // Bind rating kecocokan
+      wrap.querySelectorAll('.btn-tr-rate').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const tid = btn.dataset.tid, rateVal = btn.dataset.rate;
+          const item = appState.threads.find(t => t.id === tid);
+          if (!item) return;
+          item.fitRating = rateVal;
+          if (db && currentUser) {
+            try { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'help_threads', tid), { fitRating: rateVal }); } catch (err) {}
+          } else renderTrackerModal();
+        });
+      });
+
+      // Bind Tandai Tuntas
+      wrap.querySelectorAll('.btn-tr-resolve').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const tid = btn.dataset.tid;
+          const item = appState.threads.find(t => t.id === tid);
+          if (!item || item.status === 'Tuntas') return;
+          item.status = 'Tuntas';
+          if (!item.fitRating) item.fitRating = 'Sangat Sesuai';
+          appState.user.stars += 25;
+          if (db && currentUser) {
+            try { await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'help_threads', tid), { status: 'Tuntas', fitRating: item.fitRating }); } catch (err) {}
+          } else renderTrackerModal();
+          saveAccountToCloud(false);
+          updateHUD();
+          AudioEngine.playChime();
+          spawnParticles(player.x, player.y - 50, 'confetti', 24);
+          showToast('🎉 Kasus ditandai Tuntas! Kamu mendapat +25 ⭐', 'success');
+        });
+      });
+    }
+
+    /* =========================================================================
+     * BAGIAN 12: UI PETA KAMPUS, ROSTER ONLINE, HUD & LOGIN
+     * ========================================================================= */
+    function renderCampusMap() {
+      const grid = document.getElementById('campus-map-grid');
+      const now = Date.now();
+      grid.innerHTML = Object.values(ROOMS).map(r => {
+        const isHere = appState.currentRoom === r.id;
+        const count = Object.values(appState.students).filter(s => s.online && (now - (s.lastActive || 0) < 120000) && s.roomId === r.id).length
+          + (isHere && (!currentUser || !appState.students[currentUser.uid]) ? 1 : 0);
+
+        return `
+          <div class="rounded-2xl border-2 p-4 flex flex-col justify-between transition ${isHere ? 'border-indigo-600 bg-indigo-50/40' : 'border-[#E5DAC8] bg-white hover:border-indigo-300'}">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-2xl">${r.icon}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isHere ? 'bg-indigo-600 text-white' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">
+                  ${isHere ? 'Lokasimu Saat Ini' : `${count} mahasiswa di sini`}
+                </span>
+              </div>
+              <h4 class="font-display font-bold text-sm text-[#2B211B] mt-2">${r.name}</h4>
+              <p class="text-xs text-[#6E5D4D] mt-1 leading-relaxed">${r.desc}</p>
+            </div>
+            <button type="button" data-room="${r.id}" ${isHere ? 'disabled' : ''} class="btn-goto-room mt-3 w-full py-2 rounded-xl text-xs font-bold transition ${
+              isHere ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer'
+            }">
+              ${isHere ? 'Sedang di Ruangan Ini' : `Pindah ke ${r.name} →`}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.btn-goto-room').forEach(btn => {
+        btn.addEventListener('click', () => { closeAllModals(); switchRoom(btn.dataset.room); });
+      });
+    }
+
+    function updateRosterUI() {
+      const now = Date.now();
+      const myUid = currentUser?.uid;
+      const onlineList = Object.values(appState.students).filter(s => s.online && (now - (s.lastActive || 0) < 120000));
+      if (!onlineList.some(s => s.uid === myUid) && appState.loggedIn) {
+        onlineList.unshift({
+          uid: myUid || 'me', name: appState.user.name, major: appState.user.major,
+          roomId: appState.currentRoom, micOn: player.micOn, isSpeaking: player.isSpeaking
+        });
+      }
+
+      document.getElementById('hud-online-count').textContent = `${onlineList.length} online`;
+      document.getElementById('roster-count-pill').textContent = `${onlineList.length} aktif · Tanpa Limit`;
+
+      const body = document.getElementById('roster-body');
+      body.innerHTML = onlineList.map(st => {
+        const isMe = st.uid === myUid || st.uid === 'me';
+        const rIcon = ROOMS[st.roomId]?.icon || '📚';
+        return `
+          <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl ${isMe ? 'bg-indigo-50/70' : 'bg-[#FAF7F2]'}">
+            <div class="min-w-0">
+              <div class="font-bold text-[#2B211B] truncate">${escapeHtml(st.name)} ${isMe ? '<span class="text-indigo-600">(Kamu)</span>' : ''}</div>
+              <div class="text-[10px] text-[#7A6855] truncate">${rIcon} ${escapeHtml(ROOMS[st.roomId]?.name || 'Kampus')}</div>
+            </div>
+            <div class="shrink-0 text-xs" title="${st.micOn ? 'Mic Aktif' : 'Mic Mati'}">
+              ${st.isSpeaking ? '🎙️🔊' : st.micOn ? '🎤' : '🔇'}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateHUD() {
+      const u = appState.user;
+      const r = ROOMS[appState.currentRoom];
+      document.getElementById('hud-player-name').textContent = u.name || 'Mahasiswa';
+      document.getElementById('hud-level-badge').textContent = `Lv.${1 + Math.floor((u.stars || 0) / 50)}`;
+      document.getElementById('hud-stars').textContent = u.stars || 0;
+      document.getElementById('hud-room-icon').textContent = r.icon;
+      document.getElementById('hud-room-name').textContent = r.name;
+      renderMiniPreview(document.getElementById('hud-avatar-thumb'), u.avatar, 'expression', u.avatar.expression, 'head');
+
+      const tMap = { morning: ['☀️', 'Pagi'], sunset: ['🌅', 'Senja'], night: ['🌙', 'Malam'] };
+      document.getElementById('hud-time-icon').textContent = tMap[appState.timeOfDay][0];
+      document.getElementById('hud-time-label').textContent = tMap[appState.timeOfDay][1];
+    }
+
+    function renderLoginSkills() {
+      const wrap = document.getElementById('login-skills-wrap');
+      wrap.innerHTML = UNIVERSITY_SKILLS.map(sk => {
+        const active = appState.user.skills.includes(sk);
+        return `
+          <button type="button" data-skill="${escapeHtml(sk)}" class="skill-chip px-2.5 py-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer ${
+            active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-[#5C4B3B] border-[#DCD0BD] hover:border-indigo-400'
+          }">${active ? '✓ ' : '+ '}${escapeHtml(sk)}</button>
+        `;
+      }).join('');
+      wrap.querySelectorAll('.skill-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sk = btn.dataset.skill;
+          const idx = appState.user.skills.indexOf(sk);
+          if (idx >= 0) appState.user.skills.splice(idx, 1);
+          else if (appState.user.skills.length < 3) appState.user.skills.push(sk);
+          else showToast('Maksimal pilih 3 bidang keahlian utama.', 'warn');
+          renderLoginSkills();
+        });
+      });
+    }
+
+    function populateLoginFormFromState() {
+      document.getElementById('login-name').value = appState.user.name || '';
+      document.getElementById('login-nim').value = appState.user.nim || '';
+      document.getElementById('login-major').value = appState.user.major || '';
+      document.getElementById('login-mood').value = appState.user.mood || 'Lagi nyusun tugas kuliah';
+      document.getElementById('login-start-room').value = appState.currentRoom || 'perpustakaan';
+      document.getElementById('login-preview-name').textContent = appState.user.name || 'Nama Mahasiswa';
+      document.getElementById('login-preview-meta').textContent = `${appState.user.major || 'Program Studi'} · ${appState.user.mood}`;
+      renderLoginSkills();
+    }
+
+    function openModal(id) {
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      document.querySelectorAll('.modal-box').forEach(m => m.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeAllModals() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.querySelectorAll('.modal-box').forEach(m => m.classList.add('hidden'));
+    }
+
+    function resizeLoungeCanvas() {
+      const stage = document.getElementById('canvas-stage');
+      const canvas = document.getElementById('lounge-canvas');
+      if (!stage || !canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvasScale = Math.min(stage.clientWidth / WORLD_W, stage.clientHeight / WORLD_H);
+      const cw = Math.floor(WORLD_W * canvasScale), ch = Math.floor(WORLD_H * canvasScale);
+      canvas.style.width = `${cw}px`; canvas.style.height = `${ch}px`;
+      canvas.width = Math.floor(cw * dpr); canvas.height = Math.floor(ch * dpr);
+    }
+
+    function drawStudioPreview(canvas, cfg, timeSec) {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const w = Math.floor(rect.width), h = Math.floor(rect.height);
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+      const ctx = canvas.getContext('2d');
+      ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
+      const cx = w / 2, footY = h - 38;
+      const availH = Math.max(100, footY - 16);
+      const scale = Math.min(2.15, availH / 100, (w - 36) / 74);
+      const pedRx = Math.min(w * 0.34, 74);
+      ctx.fillStyle = '#C9A882'; ctx.strokeStyle = '#6E5239'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(cx, footY + 9, pedRx, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#E5CFAF'; ctx.beginPath(); ctx.ellipse(cx, footY + 1, pedRx - 2, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      drawChibiAvatar(ctx, cx, footY + 2, cfg, { scale, facing: 1, time: timeSec, showShadow: true });
+      ctx.restore();
+    }
+
+    function refreshAllCustomizers() {
+      const onChange = (key, val) => {
+        appState.user.avatar[key] = val;
+        const adj = syncAvatarConfig(appState.user.avatar);
+        refreshAllCustomizers();
+        updateHUD();
+        if (appState.loggedIn) saveAccountToCloud(false);
+        const showSync = isHijabStyle(appState.user.avatar.hairStyle);
+        document.getElementById('login-sync-badge').classList.toggle('hidden', !showSync);
+        document.getElementById('wardrobe-sync-badge').classList.toggle('hidden', !showSync);
+        if (adj) showToast('✨ Hiasan kepala disinkronkan dengan Hijab', 'info');
+      };
+      if (!document.getElementById('login-screen').classList.contains('hidden')) {
+        mountCustomizer(document.getElementById('login-customizer-mount'), () => appState.user.avatar, onChange);
+      }
+      if (!document.getElementById('modal-wardrobe').classList.contains('hidden')) {
+        mountCustomizer(document.getElementById('wardrobe-customizer-mount'), () => appState.user.avatar, onChange);
+      }
+    }
+
+    /* =========================================================================
+     * BAGIAN 13: EVENT BINDING & ANIMATION LOOP
+     * ========================================================================= */
+    function bindAllEvents() {
+      const syncPreview = () => {
+        const n = document.getElementById('login-name').value.trim() || 'Nama Mahasiswa';
+        const m = document.getElementById('login-major').value.trim() || 'Program Studi';
+        const mood = document.getElementById('login-mood').value;
+        document.getElementById('login-preview-name').textContent = n;
+        document.getElementById('login-preview-meta').textContent = `${m} · ${mood}`;
+      };
+      ['login-name', 'login-major', 'login-mood'].forEach(id => {
+        document.getElementById(id).addEventListener('input', syncPreview);
+        document.getElementById(id).addEventListener('change', syncPreview);
+      });
+
+      document.getElementById('btn-login-randomize').addEventListener('click', () => {
+        appState.user.avatar = randomizeAvatarConfig(); refreshAllCustomizers();
+      });
+      document.getElementById('btn-wardrobe-randomize').addEventListener('click', () => {
+        appState.user.avatar = randomizeAvatarConfig(); refreshAllCustomizers(); updateHUD(); saveAccountToCloud(false);
+      });
+
+      // Masuk Kampus (Wajib isi identitas akun, tanpa demo cepat)
+      document.getElementById('btn-enter-lounge').addEventListener('click', async () => {
+        const name = document.getElementById('login-name').value.trim();
+        const nim = document.getElementById('login-nim').value.trim();
+        const major = document.getElementById('login-major').value.trim();
+        if (!name || !nim || !major) {
+          showToast('⚠️ Lengkapi Nama Mahasiswa, NIM/Username, dan Program Studi terlebih dahulu.', 'warn');
+          return;
+        }
+        appState.user.name = name;
+        appState.user.nim = nim;
+        appState.user.major = major;
+        appState.user.mood = document.getElementById('login-mood').value;
+        appState.currentRoom = document.getElementById('login-start-room').value;
+        appState.loggedIn = true;
+
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('lounge-app').classList.remove('hidden');
+
+        const room = ROOMS[appState.currentRoom];
+        buildWalkGridForRoom(appState.currentRoom);
+        player.x = room.spawn.x; player.y = room.spawn.y;
+        setBubble(player, `Halo! ${appState.user.mood}`, 3600);
+
+        resizeLoungeCanvas();
+        updateHUD();
+        updateRosterUI();
+        await saveAccountToCloud(false);
+        AudioEngine.playChime();
+        showToast(`🎓 Selamat datang di ${room.name}, ${name}!`, 'success');
+      });
+
+      // Tombol On Mic Interaktif
+      document.getElementById('btn-toggle-mic').addEventListener('click', async () => {
+        const active = await MicEngine.toggle();
+        const btn = document.getElementById('btn-toggle-mic');
+        document.getElementById('hud-mic-label').textContent = active ? 'Mic Aktif' : 'Mic Mati';
+        btn.classList.toggle('bg-emerald-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('border-emerald-600', active);
+        btn.classList.toggle('mic-pulse', active);
+        updateRosterUI();
+      });
+
+      // Top HUD & Audio
+      document.getElementById('btn-open-wardrobe-top').addEventListener('click', () => { openModal('modal-wardrobe'); refreshAllCustomizers(); });
+      document.getElementById('btn-open-map').addEventListener('click', () => { openModal('modal-campus-map'); renderCampusMap(); });
+      document.getElementById('dock-map').addEventListener('click', () => { openModal('modal-campus-map'); renderCampusMap(); });
+      document.getElementById('btn-cycle-time').addEventListener('click', () => {
+        const order = ['morning', 'sunset', 'night'];
+        appState.timeOfDay = order[(order.indexOf(appState.timeOfDay) + 1) % order.length];
+        updateHUD();
+      });
+      document.getElementById('btn-toggle-lofi').addEventListener('click', () => {
+        const on = AudioEngine.toggleLoFi();
+        const btn = document.getElementById('btn-toggle-lofi');
+        btn.classList.toggle('bg-indigo-600', on); btn.classList.toggle('text-white', on);
+      });
+      document.getElementById('btn-toggle-rain').addEventListener('click', () => {
+        const on = AudioEngine.toggleRain();
+        const btn = document.getElementById('btn-toggle-rain');
+        btn.classList.toggle('bg-sky-600', on); btn.classList.toggle('text-white', on);
+      });
+      document.getElementById('btn-toggle-mute').addEventListener('click', () => {
+        document.getElementById('btn-toggle-mute').textContent = AudioEngine.toggleMute() ? '🔇' : '🔊';
+      });
+      document.getElementById('audio-volume').addEventListener('input', e => AudioEngine.setVolume(Number(e.target.value) / 100));
+      document.getElementById('btn-share-top').addEventListener('click', () => {
+        copyClipboard(window.location.href);
+        showToast('🔗 Tautan Ruang Sebaya berhasil disalin! Kirim ke temanmu untuk masuk bersama.', 'success');
+      });
+      document.getElementById('btn-save-top').addEventListener('click', () => saveAccountToCloud(true));
+      document.getElementById('btn-save-wardrobe').addEventListener('click', () => saveAccountToCloud(true));
+      document.getElementById('btn-open-concept').addEventListener('click', () => openModal('modal-concept'));
+      document.getElementById('btn-toggle-roster').addEventListener('click', () => document.getElementById('roster-body').classList.toggle('hidden'));
+
+      // Keluar Ruang / Ganti Akun
+      const doLogout = async () => {
+        if (MicEngine.active) MicEngine.stop();
+        await setOfflineInCloud();
+        appState.loggedIn = false;
+        closeAllModals();
+        document.getElementById('lounge-app').classList.add('hidden');
+        document.getElementById('login-screen').classList.remove('hidden');
+        populateLoginFormFromState();
+        refreshAllCustomizers();
+        showToast('👋 Keluar dari ruang. Akun & progresmu tersimpan aman.', 'info');
+      };
+      document.getElementById('btn-logout-top').addEventListener('click', doLogout);
+      document.getElementById('btn-logout-wardrobe').addEventListener('click', doLogout);
+      document.getElementById('btn-logout-account').addEventListener('click', doLogout);
+
+      // Dock 3 Modul
+      document.getElementById('dock-meja-rumus').addEventListener('click', () => { openModal('modal-meja-rumus'); renderMejaRumus(); });
+      document.getElementById('dock-area-rekan').addEventListener('click', () => { openModal('modal-area-rekan'); renderPeersModal(); });
+      document.getElementById('dock-papan-tuntas').addEventListener('click', () => { openModal('modal-papan-tuntas'); renderTrackerModal(); });
+      document.getElementById('btn-new-q-from-tracker').addEventListener('click', () => { openModal('modal-meja-rumus'); renderMejaRumus(); });
+
+      // Filter Forum & Papan Tuntas
+      document.getElementById('tab-tracker-all').addEventListener('click', () => {
+        appState.trackerFilter = 'all';
+        document.getElementById('tab-tracker-all').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        document.getElementById('tab-tracker-mine').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-[#6E5D4D] hover:bg-white cursor-pointer';
+        renderTrackerModal();
+      });
+      document.getElementById('tab-tracker-mine').addEventListener('click', () => {
+        appState.trackerFilter = 'mine';
+        document.getElementById('tab-tracker-mine').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white cursor-pointer';
+        document.getElementById('tab-tracker-all').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-[#6E5D4D] hover:bg-white cursor-pointer';
+        renderTrackerModal();
+      });
+
+      // Chat balon & Emote
+      document.getElementById('bubble-chat-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('bubble-chat-input');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        setBubble(player, txt, 4500);
+        inp.value = '';
+        syncPresenceToCloud(true);
+        AudioEngine.playSoftClick();
+      });
+      document.querySelectorAll('.emote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setBubble(player, btn.dataset.emote, 3600);
+          spawnParticles(player.x, player.y - 68, 'sparkle', 5);
+          syncPresenceToCloud(true);
+          AudioEngine.playSoftClick();
+        });
+      });
+
+      // Form Meja Rumus
+      [['q-topic','topic'],['q-helptype','helpType'],['q-custom-course','customCourse'],['q-specific','specific'],['q-tried','tried'],['q-context','context']].forEach(([id, key]) => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => { appState.question[key] = el.value; renderMejaRumus(); });
+        el.addEventListener('change', () => { appState.question[key] = el.value; renderMejaRumus(); });
+      });
+      document.getElementById('btn-publish-thread').addEventListener('click', publishQuestionThread);
+      document.getElementById('btn-copy-q').addEventListener('click', () => {
+        const txt = buildStructuredQuestionText();
+        if (!txt) { showToast('Isi pertanyaan dulu sebelum menyalin.', 'warn'); return; }
+        copyClipboard(txt);
+        showToast('📋 Pertanyaan terstruktur berhasil disalin!', 'success');
+      });
+
+      // Tutup modal
+      document.querySelectorAll('.btn-close-modal').forEach(b => b.addEventListener('click', closeAllModals));
+      document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeAllModals(); });
+
+      // Canvas & Keyboard
+      document.getElementById('lounge-canvas').addEventListener('pointerdown', e => {
+        if (!document.getElementById('modal-backdrop').classList.contains('hidden')) return;
+        handleCanvasClick(e.clientX, e.clientY);
+      });
+      window.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+        keysPressed[e.code] = true;
+      });
+      window.addEventListener('keyup', e => { keysPressed[e.code] = false; });
+      window.addEventListener('resize', resizeLoungeCanvas);
+      window.addEventListener('beforeunload', () => { setOfflineInCloud(); });
+    }
+
+    // Main Loop 60fps
+    let lastTime = performance.now();
+    function mainLoop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      const timeSec = now / 1000;
+
+      if (!document.getElementById('login-screen').classList.contains('hidden')) {
+        drawStudioPreview(document.getElementById('login-avatar-canvas'), appState.user.avatar, timeSec);
+      }
+      if (!document.getElementById('modal-wardrobe').classList.contains('hidden')) {
+        drawStudioPreview(document.getElementById('wardrobe-avatar-canvas'), appState.user.avatar, timeSec);
+      }
+      if (appState.loggedIn) {
+        updateSimulation(dt);
+        const canvas = document.getElementById('lounge-canvas');
+        const ctx = canvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        ctx.save();
+        ctx.scale(canvasScale * dpr, canvasScale * dpr);
+        drawRoomScene(ctx, timeSec, now);
+        ctx.restore();
+      }
+      requestAnimationFrame(mainLoop);
+    }
+
+    // Boot Aplikasi
+    window.addEventListener('load', () => {
+      bindAllEvents();
+      renderLoginSkills();
+      refreshAllCustomizers();
+      initCloudAndListeners();
+      requestAnimationFrame(mainLoop);
+    });
+  </script>
+</body>
+</html>
